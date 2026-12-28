@@ -19,7 +19,9 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SITE = "https://luxebeautyyanchep.com"
 STATE = os.path.join(ROOT, "marketing", "seo", ".lastmod.json")
-INDEXNOW_KEY = "08c01bd8e2daf37158d5686d6a569eb4"
+# New key 2026-12-29: Bing answered 403 "unauthorized to access the site" to the first key (file was
+# live and correct; Yandex accepted it), so IndexNow had probably never reached Bing.
+INDEXNOW_KEY = "eab18c88f4bb12db888be772b64af222"
 
 # sitemap priority; anything indexable but unlisted gets 0.6
 PRIORITY = {"": "1.0", "services.html": "0.9", "lash-extensions-yanchep.html": "0.9",
