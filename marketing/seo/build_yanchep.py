@@ -17,8 +17,8 @@ SLUG = "lash-extensions-yanchep.html"
 URL  = SITE + "/" + SLUG
 
 TITLE = "Eyelash Extension Prices Yanchep | Classic, Hybrid, Volume &amp; Mega"
-DESC  = ("Eyelash extensions in Yanchep, WA from $120. Classic, hybrid, volume and mega volume in a "
-         "private studio. One client at a time, and every price published.")
+DESC  = ("Eyelash extension prices in Yanchep, WA: classic $%d, hybrid $%d, volume $%d, mega volume $%d. "
+         "Private studio, one client at a time. Book online." % tuple(p for _, p in prices.FULL_SETS))
 assert len(DESC) <= 160, len(DESC)
 
 FAQS = [
@@ -62,7 +62,7 @@ FAQS = [
   "are salt water and sunscreen migrating into the lash line - rinse with fresh water after the beach."),
  ("Where exactly is the studio?",
   "In Yanchep, WA 6035. It is a private home studio, so the address is not published - it is sent to "
-  "you when your appointment is confirmed. There is free off-street parking."),
+  "you when your appointment is confirmed. There is free parking."),
  ("Can you fill a set done by someone else?",
   "Yes. A foreign lash refill is from $85 for a classic set, priced higher because it takes longer to assess, tidy and "
   "rebalance existing work. Send a photo before booking so the quote and the time set aside are accurate."),
@@ -205,13 +205,14 @@ def build():
       lashes through once they are dry makes a bigger difference than any product sold for the purpose.
       More in <a href="swimming-with-lash-extensions.html">swimming with lash extensions</a>.</p>
       <p>The studio is a private home studio in Yanchep, minutes from Yanchep Lagoon and the town centre,
-      with free off-street parking and no shopping-centre car park to navigate. The exact address is sent
+      with free parking and no shopping-centre car park to navigate. The exact address is sent
       with your booking confirmation. Clients also travel in from
       <a href="lash-extensions-two-rocks.html">Two Rocks</a>,
       <a href="lash-extensions-eglinton.html">Eglinton</a>,
       <a href="lash-extensions-alkimos.html">Alkimos</a> and
       <a href="lash-extensions-butler.html">Butler</a> &mdash;
-      <a href="areas-we-serve.html">all 62 suburbs served</a>.</p>
+      <a href="areas-we-serve.html">every suburb served, with drive times</a>. Opening hours and how to
+      book are on the <a href="contact.html">contact page</a>.</p>
     </div>
 
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">

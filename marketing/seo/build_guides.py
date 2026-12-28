@@ -55,6 +55,10 @@ def build(g):
                      % (o["slug"], o["short"])
                      for o in GUIDES if o["slug"] != g["slug"])
 
+    # the direct answer, first thing on the page: what a searcher (or an AI answer) can lift whole
+    answer = ('    <div class="answer rv"><p class="eyebrow">Short answer</p><p>%s</p></div>\n' % g["answer"]
+              if g.get("answer") else "")
+
     head = B.head(g["title"], strip(g["desc"]), slug, g["hero"],
                   "\n".join([B.ld(article), B.ld(faq), B.ld(crumb)]))
     body = """
@@ -70,7 +74,7 @@ def build(g):
     <div class="sec-head center rv">
       <p class="lede" style="margin:0 auto">{lede}</p>
     </div>
-{secs}
+{answer}{secs}
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">
       <p class="eyebrow">Questions</p><h2>Commonly asked</h2>
     </div>
@@ -98,7 +102,7 @@ def build(g):
 </section>
 
 {foot}""".format(nav=B.NAV, hero=g["hero"], eyebrow=g["eyebrow"], h1=g["h1"], lede=g["lede"],
-                 secs=secs, faq_html=faq_html, others=others, cta=g["cta"],
+                 secs=secs, answer=answer, faq_html=faq_html, others=others, cta=g["cta"],
                  foot=B.footer("Yanchep &middot; Two Rocks &middot; Alkimos &middot; Butler &middot; Clarkson"))
     return slug, head + body
 

@@ -15,7 +15,12 @@ MORE_GUIDES = [
  "slug":"how-long-do-lash-extensions-last",
  "short":"How long lashes last",
  "published":"2026-11-09",
+ "modified":"2026-12-29",
  "title":"How Long Do Lash Extensions Last? Refills Explained",
+ "answer":"A set of lash extensions looks full for <b>two to three weeks</b>. Each extension stays "
+        "on until the natural lash it is attached to sheds, which can be up to six to eight weeks, "
+        "so a set thins out gradually and does not fall off at once. An infill every two to three "
+        "weeks keeps a set going for as long as you like.",
  "h1":"How long lashes<br>actually last",
  "eyebrow":"Refill guide &middot; Timing &amp; cost",
  "desc":"How long lash extensions really last, why a set thins gradually, when to book a two or three "
@@ -73,6 +78,9 @@ MORE_GUIDES = [
    <a href="lash-extensions-cost-perth.html">what lash extensions cost</a>.</p>"""),
  ],
  "faqs":[
+  ("How long do lash extensions last without a refill?",
+   "Most sets look noticeably thinner after three to four weeks. The last extensions are gone by "
+   "about six to eight weeks, as the natural lashes they are attached to shed."),
   ("How often should I get a lash refill?",
    "Every two to three weeks. Two weeks keeps a set looking full the whole time. Three weeks is fine if "
    "you do not mind it looking a little lighter in the last few days."),
@@ -98,7 +106,12 @@ MORE_GUIDES = [
  "slug":"swimming-with-lash-extensions",
  "short":"Swimming with lashes",
  "published":"2026-11-09",
- "title":"Can You Swim With Lash Extensions? Beach, Pool &amp; Sunscreen",
+ "modified":"2026-12-29",
+ "title":"Can You Swim With Lash Extensions? Ocean, Pool &amp; Chlorine",
+ "answer":"<b>Yes.</b> You can swim with lash extensions in the ocean or a pool once the adhesive has "
+        "cured. Wait at least 24 hours after a full set or an infill, and 48 if you can. After a swim, "
+        "rinse your lashes with fresh water, pat them dry and brush them through. Oily sunscreen "
+        "near the lash line does more harm than salt water or chlorine.",
  "h1":"Swimming with<br>lash extensions",
  "eyebrow":"Summer guide &middot; Beach &amp; pool",
  "desc":"Yes, you can swim with lash extensions after the first 24 hours. What salt water, chlorine "
@@ -113,6 +126,7 @@ MORE_GUIDES = [
    <p>So the one hard rule is the first day: no swimming, no long steamy shower, no sauna and no hard
    training session. After that, extensions are made to get wet. Showers, pools and the ocean are all
    fine.</p>"""),
+  ("Ocean, pool, shower and sauna at a glance",""),
   ("Salt water","""<p>Sea water does not dissolve cured adhesive. What it does is dry on your lashes.
    Salt crystals sit at the base of each extension, hold grit there and make the bond more brittle, and
    that is before you rub your eyes because they sting.</p>
@@ -144,6 +158,19 @@ MORE_GUIDES = [
    than a week at a desk, which is completely fine. That is what they are for.</p>"""),
  ],
  "faqs":[
+  ("Can I swim in the ocean with eyelash extensions?",
+   "Yes, after the first 24 hours. Salt water does not dissolve cured lash adhesive. Rinse your "
+   "lashes with fresh water when you get out so salt does not dry at the lash line."),
+  ("Does chlorine ruin lash extensions?",
+   "An occasional swim in a pool does very little. Swimming laps several times a week shortens how "
+   "long a set lasts, so expect infills every two weeks instead of three. Rinse with fresh water after."),
+  ("Can I put my head under water with lash extensions?",
+   "Yes, once the adhesive has cured. Going under does not harm extensions. Rubbing your eyes when "
+   "you come up does, so rinse and pat dry."),
+  ("Can you swim with lash clusters?",
+   "Cluster lashes that you apply at home are a different product. They use a temporary bond made to "
+   "last days, not weeks, so follow the maker&rsquo;s instructions for water. This guide is about salon "
+   "extensions applied one natural lash at a time."),
   ("How soon after a full set can I swim?",
    "Wait at least 24 hours so the adhesive can cure fully. If you can leave it 48 hours, better still."),
   ("Does salt water ruin lash extensions?",
@@ -489,6 +516,14 @@ def _refill_table():
     return heads, rows
 
 MORE_TABLES = {
+ "swimming-with-lash-extensions": (
+   ["","What it does to a set","What to do"],
+   [["First 24 hours","Water, steam and sweat weaken adhesive that is still curing","Keep lashes dry. No swimming, sauna or hard training"],
+    ["Ocean","Salt dries at the lash line and makes the bond brittle","Rinse with fresh water when you get out"],
+    ["Pool","A now-and-then swim does little. Regular laps shorten a set","Rinse after. Wear mask-style goggles"],
+    ["Shower","Fine after day one","Keep a strong jet off your face. Pat dry"],
+    ["Sauna or steam room","Heat and steam soften adhesive over time","Fine now and then after day one"],
+    ["Sunscreen","Oil breaks down lash adhesive","Use oil-free on the face and stop short of the lash line"]]),
  "how-long-do-lash-extensions-last": _refill_table(),
  "do-lash-extensions-damage-natural-lashes": (
    ["", "A good set", "A set to worry about"],

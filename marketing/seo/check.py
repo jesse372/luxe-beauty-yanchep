@@ -125,6 +125,28 @@ for claim in ("at Luxe Beauty Yanchep\"", "studio in Yanchep\""):
     for slug, s in pages.items():
         if re.search(r'alt="[^"]*' + claim, s): E(slug, "an image description claims a stock photo is the studio's own work")
 
+# claims nobody can back up (2026-12-29): the photos are stock, nobody has counted where clients
+# live, and "closest/best" cannot be proved. Lash lifts and lamination are not on the menu.
+for slug, s in pages.items():
+    t = text_of(s).lower()
+    for bad in ("real client sets", "rather than stock", "client list", "closest lash", "closest salon",
+                "most of the studio's clients", "longest-standing clients", "most booked", "best lash"):
+        if bad in t: E(slug, "unverifiable claim wording: %r" % bad)
+    if slug != "eyebrows-yanchep.html" and slug != "index.html" and ("lash lift" in t or "lamination" in t):
+        E(slug, "mentions a service that is not on the menu (lash lift / lamination)")
+
+# folded suburb pages must stay as forwarding stubs to the hub, never come back as thin pages
+import suburbs
+for sl in suburbs.FOLDED:
+    f = os.path.join(ROOT, "lash-extensions-%s.html" % sl)
+    stub = open(f, encoding="utf-8").read() if os.path.exists(f) else ""
+    if 'content="noindex"' not in stub or "url=areas-we-serve.html" not in stub or SITE + "/areas-we-serve.html" not in stub:
+        E("lash-extensions-%s.html" % sl, "should be a noindex stub that forwards to areas-we-serve.html")
+    for slug, s in pages.items():
+        if 'href="lash-extensions-%s.html"' % sl in s: E(slug, "links to folded suburb page %s" % sl)
+if len(suburbs.TIER_A) != len([k for k in pages if k.startswith("lash-extensions-")]) - 2:
+    E("suburb pages", "suburb page count does not match suburbs.TIER_A")
+
 # suburb pages must stay different from each other (doorway-page guard)
 def grams(s, n=8):
     w = re.findall(r"[a-z0-9$']+", text_of(s[s.find("</header>"):s.find("<footer")]).lower())

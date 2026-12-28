@@ -9,8 +9,8 @@ It is idempotent - safe to re-run after editing suburbs.py.
 """
 import json, os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from suburbs import TIER_A, TIER_B
-import hours
+from suburbs import TIER_A, TIER_B, FOLDED
+import hours, prices
 _a = {s['name'] for s in TIER_A}
 TIER_B = [b for b in TIER_B if b[0] not in _a]   # promoted suburbs get a page, not a row
 
@@ -83,14 +83,16 @@ def footer(area_line):
 PRICING = """    <div class="menu rv">
       <h3>Lash &amp; brow pricing</h3>
       <p class="note">Every appointment includes a consultation. Prices are the same wherever you travel from.</p>
-      <div class="row"><span class="name">Classic Full Set</span><span class="desc">One extension per natural lash &mdash; defined and natural.</span><span class="price">$120</span></div>
-      <div class="row"><span class="name">Hybrid Full Set</span><span class="desc">Classic and volume mixed for texture.</span><span class="price">$140</span></div>
-      <div class="row"><span class="name">Volume Full Set</span><span class="desc">Lightweight fans for density and softness.</span><span class="price">$160</span></div>
-      <div class="row"><span class="name">Mega Volume Full Set</span><span class="desc">Maximum density, still weightless.</span><span class="price">$180</span></div>
-      <div class="row"><span class="name">Lash Infills</span><span class="desc">Two and three week refills for every style, priced in proportion to the set. <a href="lash-infills-yanchep.html">Infill prices</a>.</span><span class="price">from $60</span></div>
+      <div class="row"><span class="name">Classic Full Set</span><span class="desc">One extension per natural lash &mdash; defined and natural.</span><span class="price">$%(c)d</span></div>
+      <div class="row"><span class="name">Hybrid Full Set</span><span class="desc">Classic and volume mixed for texture.</span><span class="price">$%(h)d</span></div>
+      <div class="row"><span class="name">Volume Full Set</span><span class="desc">Lightweight fans for density and softness.</span><span class="price">$%(v)d</span></div>
+      <div class="row"><span class="name">Mega Volume Full Set</span><span class="desc">Maximum density, still weightless.</span><span class="price">$%(m)d</span></div>
+      <div class="row"><span class="name">Lash Infills</span><span class="desc">Two and three week refills for every style, priced in proportion to the set. <a href="lash-infills-yanchep.html">Infill prices</a>.</span><span class="price">from $%(r)d</span></div>
       <div class="row"><span class="name">Brow Shape &amp; Tint</span><span class="desc">Add-on to any lash set or refill. <a href="eyebrows-yanchep.html">About brows</a>.</span><span class="price">$40</span></div>
       <div class="row"><span class="name">Brow Shape &amp; Tint + Lash Tint</span><span class="desc">Bookable on its own. Save $5.</span><span class="price">$60</span></div>
-    </div>"""
+    </div>""" % {"c": dict(prices.FULL_SETS)["Classic"], "h": dict(prices.FULL_SETS)["Hybrid"],
+                 "v": dict(prices.FULL_SETS)["Volume"], "m": dict(prices.FULL_SETS)["Mega Volume"],
+                 "r": prices.REFILLS["Classic"][0]}
 
 def head(title, desc, slug, hero_img, extra_ld):
     url = "%s/%s" % (SITE, slug)
@@ -132,19 +134,19 @@ ALL_NAMES = [s["name"] for s in TIER_A] + [b[0] for b in TIER_B]
 
 def build_suburb(s, idx):
     n, slug = s["name"], "lash-extensions-%s.html" % s["slug"]
-    title = "Lash Extensions %s | Lashes &amp; Brows | Luxe Beauty Yanchep" % n
-    desc = ("Lash extensions for %s, WA. A private studio in Yanchep, about %s minutes away. "
-            "Classic sets $120, refills from $60, brows from $25. Book online." % (n, s["mins"]))
-    assert len(desc) <= 160, (n, len(desc))
+    title = "Lash Extensions %s | Private Studio %s Min Away | Luxe Beauty" % (n, s["mins"])
+    if len(title) > 70: title = "Lash Extensions %s | Studio %s Min Away | Luxe Beauty" % (n, s["mins"])
+    desc = s["desc"]
+    assert 70 <= len(desc) <= 160, (n, len(desc))
     desc_plain = desc.replace("&mdash;", "-")
 
     breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},
       {"@type":"ListItem","position":2,"name":"Areas We Serve","item":SITE+"/areas-we-serve.html"},
-      {"@type":"ListItem","position":3,"name":"Lash Extensions "+n,"item":"%s/%s"%(SITE,slug)}]}
+      {"@type":"ListItem","position":3,"name":"Lash extensions near "+n,"item":"%s/%s"%(SITE,slug)}]}
 
     service = {"@context":"https://schema.org","@type":"Service",
-      "serviceType":"Eyelash Extensions","name":"Lash Extensions in %s"%n,
+      "serviceType":"Eyelash Extensions","name":"Lash extensions near %s"%n,
       "description":desc_plain,"url":"%s/%s"%(SITE,slug),
       "provider":{"@type":"BeautySalon","name":"Luxe Beauty Yanchep","@id":SITE+"/#business",
         "telephone":"+61411487177","priceRange":"$$",
@@ -154,19 +156,20 @@ def build_suburb(s, idx):
       "areaServed":{"@type":"City","name":n,"containedInPlace":{"@type":"State","name":"Western Australia"},
                     "postalCode":s["postcode"]},
       "hasOfferCatalog":{"@type":"OfferCatalog","name":"Lash and brow services","itemListElement":[
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Classic Full Set"},"price":"120","priceCurrency":"AUD"},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Hybrid Full Set"},"price":"140","priceCurrency":"AUD"},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Volume Full Set"},"price":"160","priceCurrency":"AUD"},
-        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mega Volume Full Set"},"price":"180","priceCurrency":"AUD"},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"%s Full Set" % k},"price":str(v),"priceCurrency":"AUD"}
+        for k, v in prices.FULL_SETS] + [
         {"@type":"Offer","itemOffered":{"@type":"Service","name":"Brow Shape and Tint"},"price":"40","priceCurrency":"AUD"}]}}
 
-    def strip(x): return x.replace("&mdash;","-").replace("&nbsp;"," ").replace("&amp;","&")
+    import re as _re
+    def strip(x): return _re.sub(r"<[^>]+>", "", x).replace("&mdash;","-").replace("&nbsp;"," ").replace("&amp;","&")
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":strip(q),"acceptedAnswer":{"@type":"Answer","text":strip(a)}}
       for q,a in s["faqs"]]}
 
-    # neighbouring Tier A suburbs for internal linking (by distance proximity)
-    others = sorted([o for o in TIER_A if o["slug"]!=s["slug"]], key=lambda o: abs(o["km"]-s["km"]))[:4]
+    # neighbouring suburbs for internal linking: the two before and two after in the list (which runs
+    # roughly north to south), so every suburb page is linked from at least four others
+    k = len(TIER_A)
+    others = [TIER_A[(idx + d) % k] for d in (-2, -1, 1, 2)]
     near = "".join(
       '<a class="btn ghost" href="lash-extensions-%s.html" style="margin:0 8px 8px 0">%s</a>'
       % (o["slug"], o["name"]) for o in others)
@@ -182,8 +185,8 @@ def build_suburb(s, idx):
 
 <section class="hero hero--sm">
   <img class="hero-bg" src="{hero}" alt="" aria-hidden="true">
-  <div><p class="eyebrow">{n} &middot; {km} km from the studio</p>
-  <h1>Lash Extensions<br>in {n}</h1></div>
+  <div><p class="eyebrow">{n} WA {pc} &middot; about {mins} minutes from the studio</p>
+  <h1>Lash Extensions<br>near {n}</h1></div>
 </section>
 
 <section class="light">
@@ -194,15 +197,16 @@ def build_suburb(s, idx):
     </div>
 
     <div class="info rv" style="max-width:720px;margin:clamp(40px,5vw,64px) auto 0">
-      <div><b>Distance</b><span>About {km} km from {n} to the studio in Yanchep.</span></div>
-      <div><b>Drive time</b><span>Roughly {mins} minutes, {route}.</span></div>
-      <div><b>Landmark</b><span>Around {anchor}.</span></div>
-      <div><b>Parking</b><span>Free off-street parking at the studio &mdash; no shopping-centre car park.</span></div>
-      <div><b>Privacy</b><span>One client at a time. The exact address is sent with your booking confirmation.</span></div>
+      <div><b>By road</b><span>About {km} km from the middle of {n} to central Yanchep.</span></div>
+      <div><b>Drive time</b><span>Roughly {mins} minutes outside peak times, {route}.</span></div>
+      <div><b>Train</b><span>{train}</span></div>
+      <div><b>Studio</b><span>Private home studio in Yanchep, WA 6035. One client at a time. The exact address is sent with your booking confirmation.</span></div>
+      <div><b>Parking</b><span>Free, at the studio.</span></div>
+      <div><b>Open</b><span>{hours}</span></div>
     </div>
 
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">
-      <p class="eyebrow">Why {n} clients come here</p><h2>Worth the {mins} minutes</h2>
+      <p class="eyebrow">From {n}</p><h2>{angle_h}</h2>
       <p class="lede" style="margin:0 auto">{angle}</p>
     </div>
     <p class="note" style="max-width:700px;margin:26px auto 0;text-align:center">{local}</p>
@@ -248,23 +252,24 @@ def build_suburb(s, idx):
     <p class="eyebrow">Now booking &middot; {n} &amp; surrounds</p>
     <h2>Book your appointment</h2>
     <p class="lede" style="margin:20px auto 0">A private studio in Yanchep, about {mins} minutes
-      from {n} &mdash; no freeway, no waiting room.</p>
+      from {n}. One client at a time, and every price published.</p>
     <div class="btn-row"><a class="btn" data-book href="https://www.instagram.com/luxebeautyyanchep/">Book now</a>
-      <a class="btn ghost" href="services.html">All services</a></div>
+      <a class="btn ghost" href="contact.html">Hours &amp; contact</a></div>
   </div></div>
 </section>
 
 {foot}""".format(nav=NAV, hero=s["hero"], n=n, km=s["km"], mins=s["mins"], route=s["route"],
-                 anchor=s["anchor"], intro=s["intro"], angle=s["angle"], local=s["local"],
+                 pc=s["postcode"], train=s["train"], hours=hours.sentence(), angle_h=s["angle_h"],
+                 intro=s["intro"], angle=s["angle"], local=s["local"],
                  pricing=PRICING, faq_html=faq_html, near=near,
-                 foot=footer("Yanchep &middot; %s &middot; Butler &middot; Clarkson &middot; Joondalup" % n))
+                 foot=footer("Yanchep &middot; Two Rocks &middot; Eglinton &middot; Alkimos &middot; Butler"))
     return slug, h + body
 
 def build_hub():
     slug = "areas-we-serve.html"
     title = "Areas We Serve | Lash &amp; Brow Studio Near You | Luxe Beauty Yanchep"
-    desc = ("A private lash and brow studio in Yanchep, WA, serving 60+ suburbs across Perth's northern "
-            "corridor, with distances and drive times for each.")
+    desc = ("Where Luxe Beauty Yanchep is and how far it is from you: road distance and drive time from "
+            "Two Rocks, Eglinton, Alkimos, Butler and 50+ more suburbs.")
     assert len(desc) <= 160, len(desc)
 
     area_served = ([{"@type":"City","name":s["name"],"postalCode":s["postcode"]} for s in TIER_A]
@@ -286,14 +291,13 @@ def build_hub():
 
     cards = "".join(
       '      <a class="card" href="lash-extensions-{sl}.html" style="text-decoration:none;display:block">'
-      '<span class="num">{km} KM</span><h3>{n}</h3>'
-      '<p>{mins} minutes {route}. {anchor_s}.</p></a>\n'.format(
-        sl=s["slug"], n=s["name"], km=s["km"], mins=s["mins"], route=s["route"],
-        anchor_s="Near "+s["anchor"]) for s in TIER_A)
+      '<span class="num">{km} KM BY ROAD</span><h3>{n}</h3>'
+      '<p>About {mins} minutes, {route}. Lash extensions near {n}.</p></a>\n'.format(
+        sl=s["slug"], n=s["name"], km=s["km"], mins=s["mins"], route=s["route"]) for s in TIER_A)
 
     rows = "".join(
       '      <div class="row"><span class="name">{n}</span>'
-      '<span class="desc">WA {pc} &middot; about {mins} minutes from the studio</span>'
+      '<span class="desc">WA {pc} &middot; roughly {mins} minutes from the studio</span>'
       '<span class="price">{km} km</span></div>\n'.format(n=b[0], pc=b[1], km=b[2], mins=b[3])
       for b in sorted(TIER_B, key=lambda x: x[2]))
 
@@ -317,23 +321,24 @@ def build_hub():
     </div>
 
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">
-      <p class="eyebrow">The close corridor</p><h2>Suburbs within 25 minutes</h2>
-      <p class="lede" style="margin:0 auto">These are the suburbs most clients come from. Each has its
-        own page with drive times, local detail and the questions people from that area actually ask.</p>
+      <p class="eyebrow">The close corridor</p><h2>Suburbs within about 20 minutes</h2>
+      <p class="lede" style="margin:0 auto">These are the suburbs closest to the studio. Each has its
+        own page with the route, the drive time and what to think about before you book from there.
+        Distances are by road from the middle of the suburb to central Yanchep.</p>
     </div>
     <div class="grid g3 rv" style="margin-top:clamp(30px,4vw,50px)">
 {cards}    </div>
 
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">
       <p class="eyebrow">The wider ring</p><h2>Also within 40 km</h2>
-      <p class="lede" style="margin:0 auto">Clients do travel from these suburbs, usually for a full set
-        or a combination appointment rather than a quick tint &mdash; at this distance it is worth making
-        one trip do the work of two. Straight-line distances from the studio.</p>
+      <p class="lede" style="margin:0 auto">From here the drive is 20 to 40 minutes, and most of these
+        suburbs have lash salons of their own. The studio is worth the trip if you want one client at a
+        time and the same technician every visit. At this distance, make one trip do the work of two.</p>
     </div>
     <div class="menu rv" style="margin-top:clamp(30px,4vw,50px)">
       <h3>Northern corridor &amp; beyond</h3>
-      <p class="note">Distances are straight-line from Yanchep; drive times are indicative and assume
-        off-peak traffic.</p>
+      <p class="note">Distances in this list are straight-line from Yanchep. Drive times are estimates
+        and assume off-peak traffic.</p>
 {rows}    </div>
 
     <div class="sec-head center rv" style="margin-top:clamp(66px,9vw,110px)">
@@ -358,7 +363,8 @@ def build_hub():
     <div style="max-width:800px;margin:0 auto">
       <details class="faq"><summary>Do you travel to clients?</summary><p>No &mdash; all appointments are
         at the private studio in Yanchep. Lash work needs controlled lighting, a proper bed and a still,
-        dust-free room, none of which travel well. The exact address is sent with your booking confirmation.</p></details>
+        dust-free room, none of which travel well. The exact address is sent with your booking confirmation.
+        Hours and how to book are on the <a href="contact.html">contact page</a>.</p></details>
       <details class="faq"><summary>Is there a travel fee or a different price for outer suburbs?</summary>
         <p>No. Prices are identical wherever you come from &mdash; a classic full set is $120 whether you
         live in Eglinton or Karrinyup.</p></details>
@@ -366,7 +372,7 @@ def build_hub():
         40 km radius, but nobody is turned away for living outside it. Send a message and it can be sorted out.</p></details>
       <details class="faq"><summary>Where exactly is the studio?</summary><p>In Yanchep, WA 6035. It is a
         private home studio, so the address is not published &mdash; it is sent to you once your appointment
-        is confirmed. There is free off-street parking.</p></details>
+        is confirmed. There is free parking.</p></details>
       <details class="faq"><summary>How long should I allow for an appointment?</summary><p>A classic full set
         is about two hours, volume closer to two and a half. Refills are around an hour.
         Add your drive time to that when planning the day.</p></details>
@@ -390,6 +396,21 @@ def build_hub():
                  foot=footer("Yanchep &middot; Two Rocks &middot; Alkimos &middot; Butler &middot; Clarkson &middot; Joondalup"))
     return slug, h + body
 
+STUB = """<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Areas We Serve | Luxe Beauty Yanchep</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://luxebeautyyanchep.com/areas-we-serve.html">
+<meta http-equiv="refresh" content="0; url=areas-we-serve.html">
+</head>
+<body>
+<p>This page has moved. See <a href="areas-we-serve.html">the areas the studio serves</a>.</p>
+</body>
+</html>
+"""
+
 def main():
     written = []
     for i, s in enumerate(TIER_A):
@@ -401,6 +422,13 @@ def main():
     open(os.path.join(ROOT, slug), "w", encoding="utf-8").write(html)
     written.append((slug, "0.9"))
     print("  wrote", slug)
+
+    # Outer-ring suburb pages folded into the hub (2026-12-29). GitHub Pages cannot send a real
+    # redirect, so each old address is a noindex page that forwards at once and names the hub as
+    # canonical - Google treats an instant meta refresh as a redirect.
+    for sl in FOLDED:
+        open(os.path.join(ROOT, "lash-extensions-%s.html" % sl), "w", encoding="utf-8").write(STUB)
+        print("  stub ", "lash-extensions-%s.html" % sl)
 
     # sitemap.xml is written by finalize.py (content-hash lastmod), not here
 

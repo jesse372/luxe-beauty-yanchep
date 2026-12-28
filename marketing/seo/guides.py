@@ -2,16 +2,28 @@
 """Informational guide pages - topical authority, no geo-targeting.
 These chase the high-volume questions people ask BEFORE they search for a salon."""
 
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prices
+_P = dict(prices.FULL_SETS)
+_R = prices.REFILLS
+
 GUIDES = [
 {
  "slug":"lash-extensions-cost-perth",
  "short":"What lashes cost",
+ "modified":"2026-12-29",
  "title":"How Much Do Lash Extensions Cost in Perth? (2026 Price Guide)",
  "h1":"What lash extensions<br>actually cost",
  "eyebrow":"Price guide &middot; Perth 2026",
  "desc":"What lash extensions really cost in Perth in 2026 - full set prices, the refill cost most "
         "guides leave out, and what a suspiciously cheap set usually means.",
  "hero":"photos/lash-4.jpg",
+ "answer":"At Luxe Beauty Yanchep, in Perth&rsquo;s northern suburbs, a classic full set of lash "
+        "extensions is $%d, hybrid $%d, volume $%d and mega volume $%d. Keeping a classic set going "
+        "costs $%d for an infill within two weeks or $%d within three. Prices vary a lot between Perth "
+        "salons, so compare the infill price as well as the full set."
+        % (_P["Classic"], _P["Hybrid"], _P["Volume"], _P["Mega Volume"], _R["Classic"][0], _R["Classic"][1]),
  "lede":"Most price guides quote you a full set and stop there, which is how people end up surprised "
         "three weeks later. Here is the whole picture: what a set costs, what keeping it costs, and "
         "what a price that looks too good usually signals.",
@@ -68,11 +80,17 @@ GUIDES = [
 {
  "slug":"classic-vs-hybrid-vs-volume-lashes",
  "short":"Classic, hybrid or volume",
- "title":"Classic vs Hybrid vs Volume Lashes: A Plain Explanation",
- "h1":"Classic, hybrid<br>or volume?",
+ "modified":"2026-12-29",
+ "title":"Classic vs Hybrid vs Volume Lashes: The Difference, Side by Side",
+ "h1":"Classic vs hybrid<br>vs volume lashes",
  "eyebrow":"Lash styles explained",
- "desc":"Classic, hybrid, volume and mega volume lash extensions explained plainly - what each looks "
-        "like, what it costs, and which suits your natural lashes.",
+ "desc":"Classic is one extension per lash. Volume is a fan of finer ones. Hybrid is a mix of both. "
+        "A side-by-side table, prices, and which suits your natural lashes.",
+ "answer":"<b>Classic</b> lashes are one extension on each natural lash: longer and more defined, "
+        "not much fuller. <b>Volume</b> lashes are a fan of two or more much finer extensions on each "
+        "natural lash: fuller, softer and darker. <b>Hybrid</b> lashes are a mix of classic and volume "
+        "in the one set, and sit between the two. <b>Mega volume</b> uses bigger fans again for the "
+        "fullest look.",
  "hero":"photos/lash-1.jpg",
  "lede":"The names describe how many extensions go on each natural lash, not how dramatic the result "
         "is. Once that clicks, choosing is much easier &mdash; and the right answer depends more on "
@@ -89,6 +107,20 @@ GUIDES = [
    <p><b>Mega volume</b> pushes that further with larger fans of even finer extensions, for a dark,
    full lash line. It needs healthy natural lashes to carry it.</p>"""),
   ("Side by side",None),
+  ("Head to head","""<p><b>Classic vs volume lashes.</b> Classic adds length and definition, and your
+   lash line stays about as full as it is now. Volume adds fullness, because every natural lash carries
+   a fan instead of a single extension. Choose classic if you want it to look like you were born with
+   good lashes. Choose volume if you want a fuller, darker lash line.</p>
+   <p><b>Classic vs hybrid lashes.</b> A hybrid set is a classic set with volume fans mixed through it.
+   It looks fuller and more textured than classic and hides gaps better. If your natural lashes are
+   sparse or uneven, hybrid is usually the better pick. If they are dense, classic looks cleaner.</p>
+   <p><b>Hybrid vs volume lashes.</b> Hybrid mixes single extensions and fans, so you see some separate
+   lashes with fullness between them. Volume is fans only, so the lash line looks even, soft and full
+   from end to end. Hybrid is the lighter-looking of the two.</p>
+   <p><b>Volume vs mega volume lashes.</b> Both are all fans. Mega volume uses more and finer
+   extensions in each fan, for the darkest and fullest result. It asks the most of your natural lashes,
+   so it only suits lashes that are strong and healthy.</p>
+   <p><b>A classic and volume mix</b> has a name: that is a hybrid set.</p>"""),
   ("How to choose","""<p>Start with what you have. Count matters more than length: a sparse lash line
    will look gappy with classic no matter how well it is applied, because there is nothing to fill the
    gaps with. That is what hybrid and volume are for.</p>
@@ -116,6 +148,18 @@ GUIDES = [
   ("Which lash style is best for sparse lashes?",
    "Hybrid, generally. The mix of classic extensions and fans fills gaps that classic alone would leave "
    "visible, without the density of full volume."),
+  ("What is a classic and volume lash mix called?",
+   "A hybrid set. It mixes single classic extensions with volume fans across the lash line, which "
+   "gives more fullness and texture than classic and looks lighter than full volume."),
+  ("What is the difference between classic and hybrid lashes?",
+   "Classic is one extension on every natural lash. Hybrid adds volume fans in among the classic "
+   "extensions, so it looks fuller and more textured and covers gaps better."),
+  ("What is the difference between hybrid and volume lashes?",
+   "Hybrid is a mix of single extensions and fans. Volume is fans only. Volume looks more even and "
+   "full from end to end, and hybrid looks a little lighter and more textured."),
+  ("What is the difference between volume and mega volume lashes?",
+   "Both use fans. Mega volume uses more and finer extensions in each fan for a darker, fuller lash "
+   "line, and needs strong natural lashes to carry it."),
   ("What should I get for my first set?",
    "Classic or hybrid. Both are natural enough to live with while you work out what you like, and you "
    "can go heavier next time. Starting with mega volume is the most common first-set regret."),
@@ -133,6 +177,7 @@ TABLES = {
    ["","Classic","Hybrid","Volume","Mega volume"],
    [["Per natural lash","1 extension","Mix of 1 and fans","Fan of 2&ndash;5","Fan of 6&ndash;15"],
     ["Look","Defined, natural","Textured, full","Dense, soft","Dark, dramatic"],
+    ["Adds","Length","Length and some fullness","Fullness","The most fullness"],
     ["Full set","$120","$140","$160","$180"],
     ["Two-week refill","$60","$70","$80","$90"],
     ["Suits","Dense natural lashes","Sparse or uneven","Most lash types","Healthy, strong lashes"],

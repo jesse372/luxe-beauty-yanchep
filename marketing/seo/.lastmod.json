@@ -1,7 +1,7 @@
 {
  "": {
-  "hash": "0b165f188c325cdc",
-  "lastmod": "2026-11-10"
+  "hash": "88bb7226cfb63f6f",
+  "lastmod": "2026-12-29"
  },
  "about.html": {
   "hash": "e41bd3c52c054bc5",
@@ -12,16 +12,16 @@
   "lastmod": "2026-11-09"
  },
  "areas-we-serve.html": {
-  "hash": "9cc5a0572d07a8c6",
-  "lastmod": "2026-11-09"
+  "hash": "588af317397e7024",
+  "lastmod": "2026-12-29"
  },
  "classic-vs-hybrid-vs-volume-lashes.html": {
-  "hash": "af74cdf70e28fae6",
-  "lastmod": "2026-11-09"
+  "hash": "d98b02ea6baf5cbd",
+  "lastmod": "2026-12-29"
  },
  "contact.html": {
-  "hash": "b4d66c462a0e3df6",
-  "lastmod": "2026-11-10"
+  "hash": "94979cfa80a83d08",
+  "lastmod": "2026-12-29"
  },
  "do-lash-extensions-damage-natural-lashes.html": {
   "hash": "198a6c3c365e816c",
@@ -40,112 +40,64 @@
   "lastmod": "2026-11-09"
  },
  "how-long-do-lash-extensions-last.html": {
-  "hash": "0bf27f69ea74b005",
-  "lastmod": "2026-11-09"
+  "hash": "85c66362e7a3b5fa",
+  "lastmod": "2026-12-29"
  },
  "lash-extension-styles-eye-shapes.html": {
   "hash": "9f1b9e3acac44646",
   "lastmod": "2026-11-09"
  },
  "lash-extensions-alkimos.html": {
-  "hash": "eba6c4d991be7563",
-  "lastmod": "2026-11-10"
- },
- "lash-extensions-banksia-grove.html": {
-  "hash": "3eb757a92a4f5c4d",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-burns-beach.html": {
-  "hash": "2e9e38058acd65d0",
-  "lastmod": "2026-11-09"
+  "hash": "0c77c5795566f296",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-butler.html": {
-  "hash": "ee4e0f5b9e1a87b6",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-carramar.html": {
-  "hash": "401519ddc9a65ff9",
-  "lastmod": "2026-11-09"
+  "hash": "b3d75f0e9831f4cf",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-clarkson.html": {
-  "hash": "80feb29c879e12b1",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-connolly.html": {
-  "hash": "71318292acbbdf1b",
-  "lastmod": "2026-11-09"
+  "hash": "d9f095e01706ac94",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-cost-perth.html": {
-  "hash": "22a45565aaaef1a0",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-currambine.html": {
-  "hash": "b7d079462d1e56bc",
-  "lastmod": "2026-11-10"
+  "hash": "34cc7dddec13e8b6",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-eglinton.html": {
-  "hash": "d06479b8d7e0e3f2",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-iluka.html": {
-  "hash": "ca048df635d49ce2",
-  "lastmod": "2026-11-09"
+  "hash": "57186c909dc48777",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-jindalee.html": {
-  "hash": "80adc60509f9d86a",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-joondalup.html": {
-  "hash": "2b8bdd061e3372f0",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-kinross.html": {
-  "hash": "c030440a2e104c94",
-  "lastmod": "2026-11-09"
+  "hash": "ddd7197946cab113",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-merriwa.html": {
-  "hash": "8ce9e5e1e5aedcb9",
-  "lastmod": "2026-11-09"
+  "hash": "27b2ecc5df436f72",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-mindarie.html": {
-  "hash": "48b08d3cafa68fec",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-mullaloo.html": {
-  "hash": "beb8a89c914446b8",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-ocean-reef.html": {
-  "hash": "a4fd0dad8b70da13",
-  "lastmod": "2026-11-09"
+  "hash": "06e66bb93499a2f4",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-quinns-rocks.html": {
-  "hash": "3cbc8107945b7ec0",
-  "lastmod": "2026-11-09"
+  "hash": "263fbbdb033ce405",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-ridgewood.html": {
-  "hash": "c1048a8f0b088dd7",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-tapping.html": {
-  "hash": "8b07de6e0d4d0669",
-  "lastmod": "2026-11-09"
+  "hash": "23389f44a28ff476",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-two-rocks.html": {
-  "hash": "c84c172bc231072e",
-  "lastmod": "2026-11-09"
- },
- "lash-extensions-wanneroo.html": {
-  "hash": "28c9df08ab0e6a6b",
-  "lastmod": "2026-11-09"
+  "hash": "fb0e44f169cb1c6e",
+  "lastmod": "2026-12-29"
  },
  "lash-extensions-yanchep.html": {
-  "hash": "4336bd4fcb97059c",
-  "lastmod": "2026-11-09"
+  "hash": "81fd71870ce4e2e9",
+  "lastmod": "2026-12-29"
  },
  "lash-guides.html": {
-  "hash": "66c59726fb152561",
-  "lastmod": "2026-11-09"
+  "hash": "400097a2f1bd5fe9",
+  "lastmod": "2026-12-29"
  },
  "lash-infills-yanchep.html": {
   "hash": "5bdc832e0c3f6420",
@@ -156,8 +108,8 @@
   "lastmod": "2026-11-09"
  },
  "swimming-with-lash-extensions.html": {
-  "hash": "ac6905b957a78448",
-  "lastmod": "2026-11-09"
+  "hash": "c5e80f6349a9090d",
+  "lastmod": "2026-12-29"
  },
  "wedding-lash-extensions.html": {
   "hash": "b1ecaf36edf0232f",

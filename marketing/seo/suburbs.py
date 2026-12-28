@@ -2,328 +2,331 @@
 """
 Per-suburb source data for Luxe Beauty Yanchep local SEO pages.
 
-EVERY field here must be genuinely specific to the suburb. This data is the
-only thing standing between "a useful local page" and "a doorway page Google
-demotes the whole domain for". If you add a suburb, write real copy for it.
-Do not copy another suburb's block and swap the name.
+RULES (2026-12-29 pass):
+  * Ten suburbs get a page: the ones within about 20 minutes by road. Everything further out
+    lives on the hub (areas-we-serve.html). FOLDED lists the old page slugs that now forward there.
+  * Only facts that can be checked. Road distance and drive time come from open map routing
+    (OSRM on OpenStreetMap data, suburb centre to central Yanchep, measured 2026-12-29) and are
+    rounded. Stations, roads and beaches are real and public.
+  * NO claims about who the clients are or where they come from ("most of the client list lives
+    in X"). Nobody has counted that. Write what the trip is like and who the studio suits.
+  * NO "closest salon" claims and never name another business.
+  * The photos are stock: never say the gallery shows client work.
+  * Prices and hours are read from prices.py / hours.py, never typed here.
+If you add a suburb, write real copy for it. Do not copy another block and swap the name.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hours, prices
 
-# Tier A = individual page. km = straight-line from the studio.
+_P = dict(prices.FULL_SETS)
+_R = prices.REFILLS
+C, H, V, M = _P["Classic"], _P["Hybrid"], _P["Volume"], _P["Mega Volume"]
+R2, R3, RF = _R["Classic"]                      # classic refills: two week, three week, foreign
+
+def _late():
+    """'9pm on Monday and Tuesday, 6pm on Wednesday and 7:30pm on Thursday' - days that close after 5pm."""
+    groups = []
+    for day, _, c in hours.HOURS:
+        if c <= "17:00": continue
+        if groups and groups[-1][1] == c: groups[-1][0].append(day)
+        else: groups.append([[day], c])
+    bits = ["%s on %s" % (hours.ampm(c), " and ".join(d)) for d, c in groups]
+    return ", ".join(bits[:-1]) + " and " + bits[-1] if len(bits) > 1 else bits[0]
+LATE = _late()
+_sat = [h for h in hours.HOURS if h[0] == "Saturday"]
+SAT = "%s to %s" % (hours.ampm(_sat[0][1]), hours.ampm(_sat[0][2])) if _sat else ""
+
+# Old suburb pages folded into the hub on 2026-12-29 (20 to 30 minutes away, each with plenty of
+# lash salons closer to home). build_seo.py writes a forwarding stub for each.
+FOLDED = ["banksia-grove", "carramar", "kinross", "currambine", "joondalup", "burns-beach",
+          "iluka", "connolly", "ocean-reef", "mullaloo", "tapping", "wanneroo"]
+
+# Tier A = individual page. km and mins are BY ROAD (see the rules above).
 TIER_A = [
 {
- "slug":"eglinton","name":"Eglinton","postcode":"6034","km":5.3,"mins":"7",
- "route":"straight down Marmion Avenue",
- "anchor":"the Allara and Amberton estates",
+ "slug":"eglinton","name":"Eglinton","postcode":"6034","km":7,"mins":"8",
+ "route":"north on Marmion Avenue",
+ "train":"Eglinton Station is on the Yanchep Line. Yanchep Station is the next stop north.",
  "hero":"photos/lash-1.jpg",
- "intro":"Eglinton is the closest suburb to the studio &mdash; close enough that most Eglinton "
-   "clients are home again before their coffee has gone cold. It is a single run down Marmion "
-   "Avenue, about seven minutes from the Allara and Amberton estates, with no freeway and no "
-   "hunting for parking at a shopping centre.",
- "angle":"Eglinton has grown fast, but its beauty options have not kept pace. Most residents "
-   "still drive to Clarkson or Joondalup for lashes &mdash; a thirty to forty minute round trip "
-   "past a dozen salons, for something you can have done properly seven minutes up the road.",
- "local":"If you catch the train, Eglinton Station opened on the Yanchep line in 2024 and Yanchep "
-   "Station is one stop north &mdash; though for a lash appointment the drive is almost always quicker.",
+ "desc":"Lash extensions about 8 minutes from Eglinton. Private Yanchep studio, one client at a time. "
+        "Classic sets $%d, infills from $%d, brows from $25. Book online." % (C, R2),
+ "intro":"Eglinton is the next suburb south of Yanchep. The studio is about 7 km away by road, "
+   "which is under ten minutes north on Marmion Avenue. No freeway and no shopping-centre car park.",
+ "angle_h":"A lash appointment that fits a school day",
+ "angle":"A short drive changes what a lash appointment costs you in time. A classic full set takes "
+   "about two hours. With eight minutes each way, the whole thing fits between school drop-off and "
+   "pick-up with room to spare. An infill is about an hour, so it fits in a lunch break.",
+ "local":"The Allara and Amberton Beach estates sit either side of Marmion Avenue, so most of Eglinton "
+   "is one turn from the road that runs to Yanchep.",
  "faqs":[
   ("How far is the studio from Eglinton?",
-   "About 5 kilometres, or roughly seven minutes up Marmion Avenue. It is the shortest trip of any "
-   "suburb the studio serves."),
-  ("Do you take clients from the new Eglinton estates?",
-   "Yes &mdash; Allara, Amberton and the surrounding Eglinton estates make up a good share of the "
-   "regular client list, largely because of how short the drive is."),
-  ("Can I get a full set done in a school run window?",
-   "A classic full set takes around two hours, so it fits comfortably between drop-off and pick-up "
-   "with the Eglinton drive included. Mention it when you book and the appointment can be timed to suit."),
+   "About 7 km by road, or roughly eight minutes north on Marmion Avenue outside peak times. "
+   "The exact address is sent with your booking confirmation."),
+  ("Can I get a full set done during school hours?",
+   "Yes. A classic full set takes about two hours and volume up to two and a half. From Eglinton "
+   "that leaves plenty of time either side of a 9am to 3pm day. Pick a morning time when you book online."),
+  ("Can I get to the studio from Eglinton by train?",
+   "Eglinton Station and Yanchep Station are one stop apart on the Yanchep Line. The studio is a "
+   "private home studio and its address is only sent on booking, so ask when you book whether it is "
+   "practical from the station. Most people drive."),
  ],
 },
 {
- "slug":"two-rocks","name":"Two Rocks","postcode":"6037","km":7.4,"mins":"9",
- "route":"south along Two Rocks Road onto Marmion Avenue",
- "anchor":"the marina and Atlantis Beach",
+ "slug":"two-rocks","name":"Two Rocks","postcode":"6037","km":8,"mins":"10",
+ "route":"south on Two Rocks Road",
+ "train":"There is no station in Two Rocks. Yanchep Station is the end of the Yanchep Line.",
  "hero":"photos/lash-3.jpg",
- "intro":"Two Rocks sits at the very top of the coast, and that has always meant a long drive for "
-   "anything beauty-related. The studio is about nine minutes south &mdash; down Two Rocks Road and "
-   "onto Marmion Avenue &mdash; which makes it comfortably the closest lash and brow studio to the marina.",
- "angle":"Living in Two Rocks usually means accepting that everything is a drive. Lashes do not have "
-   "to be one of them. Instead of forty minutes each way to Clarkson or Joondalup, it is under ten "
-   "minutes to a private studio where you are the only client booked in.",
- "local":"Two Rocks clients often book the last appointment of the day so the drive home is an easy "
-   "run north on an empty road rather than a crawl through afternoon traffic.",
+ "desc":"Lash extensions about 10 minutes from Two Rocks. Private Yanchep studio, one client at a "
+        "time. Classic sets $%d, infills from $%d, brows from $25. Book online." % (C, R2),
+ "intro":"Two Rocks is the last suburb on this stretch of coast, and Yanchep is the next one south. "
+   "The studio is about 8 km away by road, roughly ten minutes down Two Rocks Road.",
+ "angle_h":"Lashes without the long drive south",
+ "angle":"The usual way south from Two Rocks runs through Yanchep. A lash appointment here saves the "
+   "rest of the drive to Butler, Clarkson or Joondalup, there and back. That matters most for infills, "
+   "which come around every two to three weeks and take about an hour.",
+ "local":"Two Rocks is a marina town. If you are on a boat or in the water most weekends, say so at "
+   "your consultation. Salt and wind are hard on lash adhesive, and a lighter set on a two week infill "
+   "cycle usually copes better than a heavy one.",
  "faqs":[
-  ("Is the studio the closest lash salon to Two Rocks?",
-   "For lash extensions, lash tinting and brow shaping, yes &mdash; the studio in Yanchep is about "
-   "nine minutes south, where the next nearest options are in Clarkson or Joondalup, thirty-plus minutes away."),
-  ("How long is the drive from Two Rocks?",
-   "Roughly 7 kilometres, about nine minutes via Two Rocks Road and Marmion Avenue. There is no "
-   "freeway section and no traffic to speak of outside school hours."),
-  ("Is it worth coming this far for a refill?",
-   "Refills run every two to three weeks and take under an hour, so the appointment is often shorter "
-   "than the round trip to anywhere else. Several Two Rocks clients book their refills as a standing "
-   "fortnightly slot so it never has to be thought about."),
+  ("How far is the studio from Two Rocks?",
+   "About 8 km by road, or roughly ten minutes south on Two Rocks Road. There is no freeway on the way."),
+  ("Is it worth booking a standing infill time from Two Rocks?",
+   "If you plan to keep a set going, yes. Infills are needed every two to three weeks. A classic "
+   "infill is $%d within two weeks and $%d within three. Booking the next one before you leave holds "
+   "a time that suits you." % (R2, R3)),
+  ("Do lash extensions cope with boating and salt spray?",
+   "Yes, after the first 24 hours. Rinse your lashes with fresh water after a day on the water and "
+   "brush them through once dry. Expect to need infills closer to every two weeks than every three."),
  ],
 },
 {
- "slug":"alkimos","name":"Alkimos","postcode":"6038","km":7.5,"mins":"9",
- "route":"north up Marmion Avenue",
- "anchor":"the Shorehaven and Trinity estates",
+ "slug":"alkimos","name":"Alkimos","postcode":"6038","km":11,"mins":"13",
+ "route":"north on Marmion Avenue",
+ "train":"Alkimos Station is on the Yanchep Line. Yanchep Station is two stops north.",
  "hero":"photos/lash-5.jpg",
- "intro":"Alkimos is about nine minutes from the studio, straight up Marmion Avenue from Shorehaven, "
-   "Trinity and the older beachside pockets. It is close enough that a lash refill is a genuine errand "
-   "rather than an afternoon out.",
- "angle":"Alkimos has a lot of young families and a lot of shift workers, and both tend to want the "
-   "same thing from a lash appointment: an exact time, one client at a time, and no waiting room. A "
-   "private home studio nine minutes away does that better than a salon floor with four beds running at once.",
- "local":"Alkimos Station opened on the Yanchep rail extension in 2024, so a car is not essential &mdash; "
-   "but for most Alkimos clients the drive up Marmion Avenue is still the fastest way to get here.",
+ "desc":"Lash extensions about 13 minutes from Alkimos, with evening times Monday, Tuesday and "
+        "Thursday. Private Yanchep studio. Classic sets $%d, infills from $%d." % (C, R2),
+ "intro":"Alkimos is about 11 km south of the studio by road, around thirteen minutes up Marmion "
+   "Avenue from Shorehaven, Trinity or Alkimos Beach. The drive is one road with no freeway.",
+ "angle_h":"Evening appointments, a short drive north",
+ "angle":"If you work days or shifts, the hard part of a two-hour lash appointment is finding the two "
+   "hours. The studio is open until %s. Only one client is booked at a time, so a 6pm start "
+   "means a 6pm start." % LATE,
+ "local":"Alkimos is a beach suburb, and beach days are hard on lashes. Sunscreen does more damage "
+   "than salt water. Keep oily sunscreen away from the lash line and rinse with fresh water after a "
+   "swim. There is more in the guide to "
+   "<a href=\"swimming-with-lash-extensions.html\">swimming with lash extensions</a>.",
  "faqs":[
   ("How far is Yanchep from Alkimos?",
-   "About 7.5 kilometres, or nine minutes up Marmion Avenue. No freeway, no shopping-centre car park."),
-  ("Do you have evening appointments for shift workers?",
-   "Yes. The studio is open until 9pm on Monday and Tuesday, 6pm on Wednesday and 7:30pm on Thursday, "
-   "so a set after work is easy to fit in. Live times are shown when you book online."),
-  ("Which set suits someone at the beach a lot?",
-   "Alkimos clients are in and out of the water constantly, and that shortens the life of a set. A "
-   "classic or hybrid set with a slightly stronger adhesive holds up better than mega volume, and a "
-   "two-week refill cycle keeps it looking full if you swim most days."),
+   "The studio is about 11 km from the middle of Alkimos by road, or roughly thirteen minutes north on "
+   "Marmion Avenue outside peak times."),
+  ("Do you have evening appointments?",
+   "Yes. The studio is open until %s. Live times are shown when you book online." % LATE),
+  ("Which lash set suits someone at the beach a lot?",
+   "Usually classic or hybrid. Lighter extensions put less load on each bond than dense fans, so "
+   "they cope better with salt, sunscreen and daily rinsing. If you swim most days, plan on infills "
+   "every two weeks."),
  ],
 },
 {
- "slug":"jindalee","name":"Jindalee","postcode":"6036","km":10.0,"mins":"11",
+ "slug":"jindalee","name":"Jindalee","postcode":"6036","km":15,"mins":"16",
  "route":"north on Marmion Avenue",
- "anchor":"the Jindalee foreshore",
+ "train":"There is no station in Jindalee. The nearest are Butler and Alkimos, both on the Yanchep Line.",
  "hero":"photos/lash-2.jpg",
- "intro":"Jindalee is a small, quiet coastal suburb about eleven minutes south of the studio on "
-   "Marmion Avenue &mdash; one of those places with a beautiful beach and almost no local services. "
-   "For lashes and brows, the studio in Yanchep is the nearest option worth the drive.",
- "angle":"Small suburbs get overlooked by salons because the numbers do not stack up on a shopfront. "
-   "A home studio has no shopfront to justify, which is exactly why Jindalee clients can be looked "
-   "after properly eleven minutes from home instead of half an hour down the coast.",
- "local":"Jindalee sits between Alkimos and Eglinton on Marmion Avenue, so the run north is short and "
-   "uncomplicated at any time of day.",
+ "desc":"Lashes and brows about 16 minutes from Jindalee. Private Yanchep studio, one client at a "
+        "time. Classic sets $%d. Brow shape and tint with a lash tint $60." % C,
+ "intro":"Jindalee is a small coastal suburb between Butler and Alkimos. The studio is about 15 km "
+   "north by road, roughly sixteen minutes on Marmion Avenue.",
+ "angle_h":"Lashes and brows in one trip",
+ "angle":"A sixteen minute drive is easy for a full set. It makes less sense for a ten minute brow "
+   "tidy, so the menu is built to combine. A brow shape is $25 and a brow shape and tint is $40 when "
+   "added to any lash set or infill. Not wearing extensions? A brow shape and tint with a lash tint "
+   "is $60 on its own and takes about 45 minutes.",
+ "local":"Jindalee is mostly homes and beach, and Marmion Avenue runs along its eastern edge. Turn "
+   "north and the same road takes you all the way to Yanchep.",
  "faqs":[
-  ("Is there a lash technician in Jindalee?",
-   "Jindalee itself is almost entirely residential with no beauty strip. The closest studio is in "
-   "Yanchep, about ten kilometres and eleven minutes north on Marmion Avenue."),
-  ("Do you do brows as well as lashes for Jindalee clients?",
-   "Yes &mdash; brow shaping and tinting are add-ons to any lash set or refill, so one "
-   "trip covers both."),
+  ("How far is the studio from Jindalee?",
+   "About 15 km by road, or roughly sixteen minutes north on Marmion Avenue outside peak times."),
   ("Can I book lashes and brows in the same visit?",
-   "Yes, and it is the most common request from further-out suburbs. A brow shape and tint with a lash "
-   "tint runs about 45 minutes together and is priced as a combination rather than two separate services."),
+   "Yes. Brow shaping and tinting are add-ons to any lash set or infill, so one trip covers both. "
+   "Choose the add-on when you book online so the time is set aside."),
+  ("Can I book brows without lash extensions?",
+   "Yes, as a package. A brow shape and tint with a lash tint is $60 and can be booked on its own. "
+   "The brow shape and the tints by themselves are add-ons to a lash appointment."),
  ],
 },
 {
- "slug":"butler","name":"Butler","postcode":"6036","km":12.1,"mins":"13",
- "route":"north on Marmion Avenue or Connolly Drive",
- "anchor":"Brighton Village and Butler Station",
+ "slug":"butler","name":"Butler","postcode":"6036","km":14,"mins":"16",
+ "route":"north on Marmion Avenue",
+ "train":"Butler Station is on the Yanchep Line. Yanchep Station is three stops north.",
  "hero":"photos/lash-4.jpg",
- "intro":"Butler is about thirteen minutes from the studio, whether you come up Marmion Avenue from "
-   "the Brighton side or Connolly Drive from the east. It is one of the biggest suburbs in the northern "
-   "corridor, and a large share of the regular client list lives there.",
- "angle":"Butler is well served for most things &mdash; but a busy salon floor at a shopping centre is "
-   "a different experience to a private studio where one client is booked at a time. No walk-ins "
-   "interrupting, no music you did not choose, and the same technician doing your set every time.",
- "local":"Butler Station was the end of the northern line for years before the Yanchep extension opened "
-   "in 2024, and Brighton Village is the usual meeting point locally. Either way the drive north is a "
-   "straight run.",
+ "desc":"Lash extensions about 16 minutes from Butler. A private Yanchep studio, not a salon floor. "
+        "One client at a time. Classic $%d, hybrid $%d, volume $%d." % (C, H, V),
+ "intro":"Butler is about 14 km south of the studio by road. It is roughly sixteen minutes up Marmion "
+   "Avenue from Brighton Village or the station side.",
+ "angle_h":"A private room instead of a salon floor",
+ "angle":"Butler has lash salons of its own, so the reason to drive north is the format, not the "
+   "distance. This is a home studio with one bed. Nobody else is booked while you are there, the same "
+   "technician does every set and infill, and the appointment starts at the time on your booking.",
+ "local":"Morning traffic in the corridor mostly runs south towards Joondalup and Perth. Heading north "
+   "from Butler to Yanchep is usually the quiet direction.",
  "faqs":[
   ("How far is the studio from Butler?",
-   "About 12 kilometres, or thirteen minutes north via Marmion Avenue or Connolly Drive."),
-  ("Why come to Yanchep when there are salons in Butler?",
-   "Mostly for the format. The studio takes one client at a time in a private room, the same technician "
-   "does every set, and appointments run to time because there is nobody double-booked. For a two-hour "
-   "full set that difference matters more than thirteen minutes of driving."),
-  ("Do you do refills for sets done somewhere else?",
-   "Yes &mdash; a foreign lash refill is available for work done elsewhere, priced slightly higher because "
-   "it takes longer to tidy and rebalance an existing set. Send a photo before you book so you get an "
-   "accurate quote and time."),
+   "About 14 km by road, or roughly sixteen minutes north on Marmion Avenue outside peak times."),
+  ("Why drive to Yanchep when there are lash salons in Butler?",
+   "Only if the format suits you better. One client at a time in a private room, the same technician "
+   "every visit, and published prices. If your local salon is working for you, stay there."),
+  ("Can you infill lashes that were done at a Butler salon?",
+   "Yes. It is booked as a foreign lash refill, which includes a tidy-up of the existing set. For a "
+   "classic set it is $%d. Send a photo before you book if you are not sure it can be filled." % RF),
  ],
 },
 {
- "slug":"merriwa","name":"Merriwa","postcode":"6030","km":14.4,"mins":"16",
- "route":"north on Connolly Drive then Marmion Avenue",
- "anchor":"Merriwa Plaza",
+ "slug":"merriwa","name":"Merriwa","postcode":"6030","km":17,"mins":"19",
+ "route":"west to Marmion Avenue, then north",
+ "train":"There is no station in Merriwa. The nearest are Butler and Clarkson, both on the Yanchep Line.",
  "hero":"photos/brow-1.jpg",
- "intro":"Merriwa is around sixteen minutes from the studio, north on Connolly Drive and across to "
-   "Marmion Avenue. It is an established suburb with a settled community, and a good number of the "
-   "studio's longest-standing clients have come from there.",
- "angle":"Merriwa clients tend to book for the long haul &mdash; a set maintained with regular refills "
-   "rather than a one-off before an event. That suits the studio's approach, which is built around lash "
-   "health over time rather than the heaviest set that will fit on the day.",
- "local":"Merriwa Plaza is the local hub, and the run north from there to Yanchep avoids the freeway entirely.",
+ "desc":"Lash extensions about 19 minutes from Merriwa. Private Yanchep studio with published "
+        "prices: classic sets $%d, two week infills $%d. One client at a time." % (C, R2),
+ "intro":"Merriwa is about 17 km from the studio by road. Allow roughly nineteen minutes: out to "
+   "Marmion Avenue, then north through Butler and Alkimos.",
+ "angle_h":"Know the running cost before you start",
+ "angle":"From Merriwa the full set is the easy part. The real commitment is the infills. They come "
+   "around every two to three weeks, take about an hour, and mean a nineteen minute drive each way. "
+   "For a classic set that is $%d or $%d each time, so roughly $%d to $%d a month. It is better to "
+   "know that before the first appointment than after it." % (R2, R3, 2 * R2, 2 * R3),
+ "local":"Merriwa sits just inland of Quinns Rocks, with Connolly Drive on one side and Marmion "
+   "Avenue on the other. Either gets you heading north.",
  "faqs":[
   ("How long does it take to get to the studio from Merriwa?",
-   "About 14 kilometres, roughly sixteen minutes via Connolly Drive and Marmion Avenue."),
-  ("How often do I need refills?",
-   "Every two to three weeks for most people. For a classic set a two-week refill is $60 and a three-week refill is $75; other styles are priced in proportion. "
-   "Leaving it past four weeks usually means paying for a new full set, so Merriwa regulars tend to book "
-   "the next one before they leave."),
-  ("What happens if my lashes are damaged from a previous salon?",
-   "It gets assessed honestly at the consultation. If the natural lashes need a break, that will be said "
-   "plainly rather than applying a set over the top &mdash; sometimes the right answer is a "
-   "few weeks of recovery first."),
+   "About nineteen minutes outside peak times. It is roughly 17 km by road, most of it on Marmion Avenue."),
+  ("What does it cost to keep a set of lashes going?",
+   "A classic full set is $%d. After that, a classic infill is $%d within two weeks or $%d within "
+   "three. Hybrid, volume and mega volume infills are priced in proportion to the set. All prices "
+   "are on the lash infills page." % (C, R2, R3)),
+  ("My natural lashes were damaged by a previous set. Can I still book?",
+   "Yes, and say so when you book. Your lashes are looked at before anything is applied. If they need "
+   "a few weeks to recover first, you will be told that plainly."),
  ],
 },
 {
- "slug":"quinns-rocks","name":"Quinns Rocks","postcode":"6030","km":15.0,"mins":"17",
- "route":"north on Marmion Avenue from Ocean Drive",
- "anchor":"Quinns Beach",
+ "slug":"quinns-rocks","name":"Quinns Rocks","postcode":"6030","km":18,"mins":"21",
+ "route":"north on Marmion Avenue",
+ "train":"There is no station in Quinns Rocks. The nearest are Butler and Clarkson, both on the Yanchep Line.",
  "hero":"photos/lash-1.jpg",
- "intro":"Quinns Rocks is about seventeen minutes down the coast from the studio, an easy run from "
-   "Ocean Drive onto Marmion Avenue. It is an older, established beachside suburb, and its clients tend "
-   "to know exactly what they want from a set.",
- "angle":"Quinns Rocks is a beach suburb through and through, and that shapes the advice given. Salt "
-   "water, sunscreen and sand are all hard on extensions, so sets for Quinns clients are mapped with "
-   "retention in mind rather than maximum drama on day one.",
- "local":"The stretch of coast from Quinns Beach north is one of the most-used dog and swimming beaches "
-   "in the area &mdash; if you are in the water most days, that is worth mentioning at your consultation.",
+ "desc":"Lash extensions about 21 minutes from Quinns Rocks, with honest advice for people who swim. "
+        "Private Yanchep studio. Classic sets $%d, infills from $%d." % (C, R2),
+ "intro":"Quinns Rocks is about 18 km down the coast from the studio. By road it is roughly twenty-one "
+   "minutes, out to Marmion Avenue and north.",
+ "angle_h":"Lashes that have to survive the beach",
+ "angle":"If you live in Quinns Rocks there is a fair chance you are in the ocean a lot. That does "
+   "not rule extensions out. It changes the advice. Wait 24 hours after a set before you swim. Rinse "
+   "with fresh water afterwards. Keep oily sunscreen off the lash line. A classic or hybrid set "
+   "usually holds up better than heavy volume.",
+ "local":"The full version, including chlorine, goggles and what to do after a swim, is in the guide "
+   "to <a href=\"swimming-with-lash-extensions.html\">swimming with lash extensions</a>.",
  "faqs":[
   ("How far is Quinns Rocks from the Yanchep studio?",
-   "About 15 kilometres, roughly seventeen minutes north on Marmion Avenue."),
-  ("Will swimming ruin my lash extensions?",
-   "It will shorten their life, but it does not ruin them. Keep them dry for the first 24 hours, rinse "
-   "with fresh water after the ocean, and brush them through once dry. Regular swimmers usually go to a "
-   "two-week refill cycle instead of three."),
-  ("Which set holds up best if I swim daily?",
-   "A classic or hybrid set. Lighter extensions put less load on each bond than dense volume fans, so "
-   "they cope better with salt water and daily rinsing between refills."),
+   "About 18 km by road, or roughly twenty-one minutes outside peak times, most of it north on Marmion Avenue."),
+  ("Will swimming at the beach ruin my lash extensions?",
+   "No. Salt water does not dissolve cured adhesive. Stay out of the water for the first 24 hours, "
+   "rinse with fresh water after each swim and brush your lashes once they are dry. People who swim "
+   "most days usually need infills every two weeks instead of three."),
+  ("Which lash set holds up best if I swim every day?",
+   "A classic or hybrid set. Each bond carries less than it would under a dense volume fan, so the "
+   "set copes better with salt water and daily rinsing."),
  ],
 },
 {
- "slug":"ridgewood","name":"Ridgewood","postcode":"6030","km":15.3,"mins":"17",
- "route":"north on Connolly Drive onto Marmion Avenue",
- "anchor":"Ridgewood Park",
+ "slug":"ridgewood","name":"Ridgewood","postcode":"6030","km":18,"mins":"19",
+ "route":"north on the Mitchell Freeway to Romeo Road, then Marmion Avenue",
+ "train":"There is no station in Ridgewood. The nearest are Butler and Clarkson, both on the Yanchep Line.",
  "hero":"photos/brow-2.jpg",
- "intro":"Ridgewood is roughly seventeen minutes from the studio via Connolly Drive and Marmion Avenue. "
-   "It sits just inland of the coast between Merriwa and Clarkson, and the drive north is one of the "
-   "simpler ones in the corridor &mdash; two roads, no freeway.",
- "angle":"A lot of Ridgewood enquiries start with brows rather than lashes. Brow shaping and tinting "
-   "are done here as add-ons to a lash appointment, or together with a lash tint as a 45-minute "
-   "package, and always mapped to your face rather than a stencil.",
- "local":"Ridgewood Park is the usual local landmark, and from there it is a straight run north to Yanchep.",
+ "desc":"Lash extensions and brows about 19 minutes from Ridgewood. Private Yanchep studio, one "
+        "client at a time, free patch test. Classic sets $%d. Book online." % C,
+ "intro":"Ridgewood is about 18 km from the studio by road, roughly nineteen minutes. The quick way "
+   "is the Mitchell Freeway north to where it ends at Romeo Road, then across to Marmion Avenue.",
+ "angle_h":"Plan the patch test into the trip",
+ "angle":"If it is your first time with lash extensions or a tint, you need a patch test at least "
+   "24 hours before the appointment. It takes two minutes and it is free. From Ridgewood that is a "
+   "second trip, so tie it to something else you are doing up this way. It is not worth skipping.",
+ "local":"Ridgewood is inland of Merriwa, next to the freeway. Since the freeway was extended to Romeo "
+   "Road, most of the drive north is on it.",
  "faqs":[
   ("How far is the studio from Ridgewood?",
-   "About 15 kilometres, or seventeen minutes via Connolly Drive and Marmion Avenue."),
-  ("What brow treatments do you offer?",
-   "Brow shaping &mdash; a wax and tweeze mapped to your features &mdash; is $25, or $40 with a tint, "
-   "as an add-on to any lash set or refill. Booked without lashes, a brow shape and tint with a lash "
-   "tint is $60 as a package."),
-  ("Do I need a patch test first?",
-   "For anything involving tint or lash adhesive, a patch test is recommended before your first "
-   "appointment &mdash; ideally 48 hours ahead. For Ridgewood clients it is usually worth combining the "
-   "patch test with another errand rather than making a separate trip."),
+   "About 18 km by road, or roughly nineteen minutes outside peak times using the Mitchell Freeway "
+   "and Marmion Avenue."),
+  ("Do I need a patch test before my first appointment?",
+   "Yes, if you have not had lash extensions or a tint before. It is done at least 24 hours ahead, "
+   "takes two minutes and is free. Message the studio to arrange a time."),
+  ("What brow treatments can I add to a lash appointment?",
+   "A brow shape, which is a wax and tweeze, is $25. A brow shape and tint is $40. Both are add-ons "
+   "to any lash set or infill. A lash tint is also $25 as an add-on."),
  ],
 },
 {
- "slug":"clarkson","name":"Clarkson","postcode":"6030","km":17.3,"mins":"19",
- "route":"north on Marmion Avenue from Ocean Keys",
- "anchor":"Ocean Keys Shopping Centre",
+ "slug":"clarkson","name":"Clarkson","postcode":"6030","km":21,"mins":"20",
+ "route":"north on the Mitchell Freeway to Romeo Road, then Marmion Avenue",
+ "train":"Clarkson Station is on the Yanchep Line. Yanchep Station is four stops north.",
  "hero":"photos/lash-5.jpg",
- "intro":"Clarkson is about nineteen minutes south of the studio, a straight run up Marmion Avenue from "
-   "Ocean Keys. It is the commercial centre of the northern corridor, which means plenty of beauty "
-   "options &mdash; and a very different experience to a private studio.",
- "angle":"Clarkson has no shortage of salons. What it does not have much of is one-client-at-a-time. In a "
-   "busy centre a two-hour full set often means a technician moving between beds, a rushed consultation, "
-   "and a different person next visit. The trade here is nineteen minutes of driving for an appointment "
-   "that is genuinely yours.",
- "local":"Ocean Keys is the obvious local landmark and the drive north from there is uncomplicated outside "
-   "of school pick-up.",
+ "desc":"Lash extensions about 20 minutes from Clarkson by freeway. Private Yanchep studio, one "
+        "client at a time, the same technician every visit. Classic sets $%d." % C,
+ "intro":"Clarkson is about 21 km south of the studio. By road it is roughly twenty minutes: the "
+   "Mitchell Freeway north to Romeo Road, then Marmion Avenue into Yanchep.",
+ "angle_h":"An honest answer about the drive",
+ "angle":"Clarkson has plenty of lash salons, and for most people the closest good one is the right "
+   "choice. This studio is worth twenty minutes if you want something a busy salon cannot give you: "
+   "one client in the building, the same technician every visit, and an appointment that starts at "
+   "the time on your booking.",
+ "local":"The freeway now runs past Clarkson to Romeo Road in Alkimos, so most of the "
+   "trip north is freeway.",
  "faqs":[
-  ("Why drive to Yanchep when Clarkson has salons?",
-   "Because of how the appointment runs rather than what is used. One client at a time, the same "
-   "technician every visit, a full consultation before anything is applied, and a finish time that is "
-   "real. For a two-hour appointment that is usually worth nineteen minutes each way."),
   ("How far is Yanchep from Clarkson?",
-   "About 17 kilometres, roughly nineteen minutes north on Marmion Avenue."),
-  ("Can I see examples of your work before booking?",
-   "Yes &mdash; the gallery on this site and the Instagram page both show real client sets rather than "
-   "stock imagery. If you want to see a specific style on a similar eye shape, ask and a relevant "
-   "example can be sent through."),
+   "The studio is about 21 km from Clarkson by road, or roughly twenty minutes outside peak times "
+   "using the Mitchell Freeway and Marmion Avenue."),
+  ("Why drive to Yanchep when Clarkson has lash salons?",
+   "For the format. One client at a time, the same technician every visit, a consultation before "
+   "anything is applied, and published prices. If your local salon is working for you, stay there."),
+  ("Is the drive worth it for infills as well as the full set?",
+   "Be honest with yourself about that before you start. Infills are every two to three weeks and "
+   "take about an hour. If a forty minute round trip that often will not suit you, a salon closer to "
+   "home will."),
  ],
 },
 {
- "slug":"mindarie","name":"Mindarie","postcode":"6030","km":17.3,"mins":"19",
- "route":"north on Marmion Avenue from Ocean Drive",
- "anchor":"Mindarie Marina",
+ "slug":"mindarie","name":"Mindarie","postcode":"6030","km":20,"mins":"22",
+ "route":"north on Marmion Avenue",
+ "train":"There is no station in Mindarie. The nearest is Clarkson, on the Yanchep Line.",
  "hero":"photos/lash-2.jpg",
- "intro":"Mindarie is around nineteen minutes from the studio, north along Marmion Avenue from the marina "
-   "end of Ocean Drive. It is one of the more established coastal suburbs in the corridor and its clients "
-   "generally book with a clear idea of the look they are after.",
- "angle":"Mindarie brings a lot of event bookings &mdash; the marina end of the suburb runs on weddings, "
-   "birthdays and long lunches. Event sets need different planning to everyday sets: applied a few days "
-   "ahead rather than the morning of, and mapped to photograph well rather than just look good in a mirror.",
- "local":"Mindarie Marina is the landmark most people navigate by, and Marmion Avenue north from there is "
-   "a clean run to Yanchep.",
+ "desc":"Lash extensions about 22 minutes from Mindarie. Private Yanchep studio for everyday sets "
+        "and wedding or event lashes. Classic $%d, hybrid $%d, volume $%d." % (C, H, V),
+ "intro":"Mindarie is about 20 km from the studio by road. Allow roughly twenty-two minutes north on "
+   "Marmion Avenue from the marina end of the suburb.",
+ "angle_h":"Lashes for a wedding or an event",
+ "angle":"Event lashes need different timing to everyday lashes. Book them three to five days "
+   "before, not the morning of. That gives the adhesive time to cure and leaves room to adjust "
+   "anything. For a wedding, have a trial set six to eight weeks ahead so the final appointment is "
+   "an infill and not a first set.",
+ "local":"The timeline, which style suits photos and how lashes cope with tears are covered in the "
+   "guide to <a href=\"wedding-lash-extensions.html\">wedding lash extensions</a>.",
  "faqs":[
   ("How far is the studio from Mindarie?",
-   "About 17 kilometres, or nineteen minutes north on Marmion Avenue."),
+   "About 20 km by road, or roughly twenty-two minutes north on Marmion Avenue outside peak times."),
   ("When should I book lashes before a wedding or event?",
-   "Three to five days beforehand is the sweet spot. It gives any shedding time to settle and lets you "
-   "get used to them, while still looking freshly done. Booking the morning of an event is the most "
-   "common mistake &mdash; there is no room to adjust anything."),
-  ("What set photographs best?",
-   "Hybrid or volume, usually. Classic sets can read as thin under camera flash, while mega volume can "
-   "look heavy in close-up. A hybrid set gives definition that holds up in photos without looking "
-   "obviously applied."),
- ],
-},
-{
- "slug":"banksia-grove","name":"Banksia Grove","postcode":"6031","km":22.0,"mins":"23",
- "route":"north on Wanneroo Road then west via Flynn Drive to Marmion Avenue",
- "anchor":"Banksia Grove Village",
- "hero":"photos/brow-3.jpg",
- "intro":"Banksia Grove is about twenty-three minutes from the studio, running north on Wanneroo Road and "
-   "cutting west on Flynn Drive to Marmion Avenue. It is one of the few inland suburbs on this list, and "
-   "the drive is a genuinely pleasant one outside peak hour.",
- "angle":"Because the trip is a little longer, Banksia Grove clients usually make it count &mdash; lashes "
-   "and brows in the same visit rather than two separate trips. The combination pricing exists for "
-   "exactly this, and the appointment is planned as one block rather than two.",
- "local":"Banksia Grove Village and Joseph Banks Secondary College are the usual local reference points. "
-   "Flynn Drive is the quickest way across to the coast road.",
- "faqs":[
-  ("How far is Banksia Grove from the Yanchep studio?",
-   "About 22 kilometres, roughly twenty-three minutes via Wanneroo Road and Flynn Drive."),
-  ("Is it worth the drive from an inland suburb?",
-   "For a full set, a lash and "
-   "brow combination, or a standing refill with a technician you trust, Banksia Grove clients "
-   "generally say yes &mdash; and tend to book combinations to make one trip do the work of two."),
-  ("Can I combine lashes and brows to save a trip?",
-   "Yes, and it is recommended for anyone coming from inland. A brow shape and tint with a lash tint "
-   "is $60 together rather than $65 separately, and takes about 45 minutes in one sitting."),
- ],
-},
-{
- "slug":"carramar","name":"Carramar","postcode":"6031","km":22.5,"mins":"24",
- "route":"north on Wanneroo Road then Flynn Drive to Marmion Avenue",
- "anchor":"Carramar Golf Course",
- "hero":"photos/brow-1.jpg",
- "intro":"Carramar is roughly twenty-four minutes from the studio, north on Wanneroo Road and west along "
-   "Flynn Drive. It sits at the inland edge of the area the studio serves, and the clients who come from "
-   "there generally do so because they want a specific technician rather than the closest chair.",
- "angle":"At this distance nobody drives past three salons by accident. Carramar bookings are almost "
-   "entirely word of mouth or returning clients, which means they tend to be longer appointments &mdash; "
-   "full sets, combinations, and work that needs someone who already knows the natural lashes they are building on.",
- "local":"Carramar Golf Course and Carramar Village are the local landmarks; Flynn Drive is the fastest "
-   "link across to Marmion Avenue and north.",
- "faqs":[
-  ("How far is the studio from Carramar?",
-   "About 22 kilometres, or twenty-four minutes via Wanneroo Road and Flynn Drive. Carramar is at the "
-   "outer edge of the regular catchment."),
-  ("Do you take new clients from further out?",
-   "Yes. A patch test is recommended 48 hours before a first appointment involving tint or adhesive, so "
-   "for clients coming from Carramar it is worth planning that around another trip if possible."),
-  ("What is the difference between classic, hybrid and volume?",
-   "Classic is one extension per natural lash for a defined, natural finish ($120). Hybrid mixes classic "
-   "and volume fans for texture ($140). Volume uses lightweight fans for density and softness ($160). "
-   "Which one suits you depends on how many natural lashes you have to work with, which is what the "
-   "consultation is for."),
+   "Three to five days before. The adhesive has fully cured, any early shedding has settled and "
+   "there is still time to fix something. Avoid the day before and the morning of."),
+  ("Which lash set looks best in photos?",
+   "Usually hybrid or volume. They give a fuller lash line that still reads as lashes on camera. "
+   "A classic set is the pick if you want it to look like nothing has been done."),
  ],
 },
 ]
 
 # Tier B = covered properly on the hub page, no individual page.
 TIER_B = [
- ("Nowergup","6032",10.8,"12"),("Neerabup","6031",19.6,"21"),("Tamala Park","6030",19.7,"21"),
+ ("Nowergup","6032",10.8,"12"),("Banksia Grove","6031",22.0,"27"),("Carramar","6031",22.5,"27"),
+("Neerabup","6031",19.6,"21"),("Tamala Park","6030",19.7,"21"),
  ("Burns Beach","6028",20.9,"23"),("Kinross","6028",21.0,"23"),("Iluka","6028",21.9,"24"),
  ("Currambine","6028",22.8,"25"),("Connolly","6027",23.3,"25"),("Tapping","6065",23.8,"26"),
  ("Ocean Reef","6027",25.2,"27"),("Joondalup","6027",25.3,"27"),("Ashby","6065",25.9,"28"),
@@ -340,260 +343,4 @@ TIER_B = [
  ("Trigg","6029",37.7,"40"),("Karrinyup","6018",38.3,"41"),("Koondoola","6064",39.4,"42"),
  ("Pinjar","6078",20.9,"25"),("Gnangara","6077",32.7,"36"),("Muchea","6501",31.9,"34"),
  ("Bullsbrook","6084",38.1,"41"),
-]
-
-# --- Tier A expansion: the 20-30 km band, high residential intent ---
-TIER_A += [
-{
- "slug":"kinross","name":"Kinross","postcode":"6028","km":21.0,"mins":"23",
- "route":"north on Connolly Drive onto Marmion Avenue","anchor":"Kinross College",
- "hero":"photos/lash-1.jpg",
- "intro":"Kinross is about twenty-three minutes from the studio, a straight run north on Connolly "
-   "Drive. It is a family suburb built around its schools, and appointments for Kinross clients are "
-   "very often booked around a school timetable rather than a work one.",
- "angle":"The school run governs everything in Kinross, and a two-hour full set does not fit neatly "
-   "into it. Because the studio books one client at a time, start times are genuine rather than "
-   "approximate &mdash; if you are booked at 9:30 you begin at 9:30, which is the difference between "
-   "making pick-up and not.",
- "local":"Kinross College sits at the centre of the suburb, and Connolly Drive north is the quickest "
-   "run out towards Yanchep outside the 8:30 and 3:00 crush.",
- "faqs":[
-  ("How far is Kinross from the Yanchep studio?",
-   "About 21 kilometres, roughly twenty-three minutes via Connolly Drive and Marmion Avenue."),
-  ("Can I fit a full set in between school drop-off and pick-up?",
-   "A classic full set runs about two hours, and with the drive each way that is a comfortable fit "
-   "inside a 9am to 3pm window. Volume sets run closer to two and a half hours, so mention the "
-   "deadline when you book and the start time can be set to suit."),
-  ("Do appointments actually start on time?",
-   "Yes &mdash; only one client is booked at a time, so there is no queue to run late. If something "
-   "does run over, you get a message before you leave home rather than finding out in the waiting room."),
- ],
-},
-{
- "slug":"currambine","name":"Currambine","postcode":"6028","km":22.8,"mins":"25",
- "route":"north on Marmion Avenue or the Mitchell Freeway to Burns Beach Road",
- "anchor":"Currambine Central and the station","hero":"photos/lash-4.jpg",
- "intro":"Currambine is roughly twenty-five minutes from the studio. Most clients come north on "
-   "Marmion Avenue, though the freeway to Burns Beach Road is quicker if you are starting from the "
-   "eastern side near the station.",
- "angle":"Currambine is a commuter suburb, which means a lot of clients here are fitting beauty "
-   "appointments around a working week rather than a free weekday. Saturday appointments and early "
-   "starts exist for exactly that, and they book out first &mdash; usually two to three weeks ahead.",
- "local":"Currambine Station and Currambine Central are the local anchors. If you are coming from the "
-   "station side, the freeway north then west on Burns Beach Road tends to beat Marmion Avenue.",
- "faqs":[
-  ("How far is the studio from Currambine?",
-   "About 23 kilometres, or twenty-five minutes depending on whether you take Marmion Avenue or the "
-   "freeway up to Burns Beach Road."),
-  ("Do you do Saturday appointments?",
-   "Yes, Saturday mornings from 9am to 1pm, and they go first. For a Saturday slot it is worth booking "
-   "two to three weeks ahead, particularly for a full set."),
-  ("How far in advance should I book?",
-   "Weekdays usually have something inside a week. Saturdays and late afternoons go two to three weeks "
-   "out. Regulars book their next refill before they leave, which is the easiest way to hold a good time."),
- ],
-},
-{
- "slug":"joondalup","name":"Joondalup","postcode":"6027","km":25.3,"mins":"27",
- "route":"north on Marmion Avenue or the Mitchell Freeway","anchor":"Lakeside Joondalup",
- "hero":"photos/lash-5.jpg",
- "intro":"Joondalup is about twenty-seven minutes south of the studio and is the commercial heart of "
-   "the northern corridor. It has more beauty salons than any other suburb on this list, so anyone "
-   "making this drive is doing it deliberately.",
- "angle":"There is no argument that Joondalup is short of options &mdash; Lakeside alone has several. "
-   "What it is short of is appointments where nobody else is booked. Clients who make this trip "
-   "generally do so after a set they were not happy with: rushed mapping, a different technician each "
-   "visit, or lashes that came away in a fortnight. The pitch is not convenience, it is care.",
- "local":"Lakeside Joondalup, the health campus and the ECU campus are the local landmarks. Marmion "
-   "Avenue and the freeway are both clean runs north outside peak.",
- "faqs":[
-  ("Why travel from Joondalup when there are salons everywhere?",
-   "Convenience is not the reason to make this drive &mdash; the format is. One client at a time, the "
-   "same technician every visit, a real consultation, and the time a set actually needs rather than the "
-   "time a busy diary allows. If your local salon is working for you, stay there."),
-  ("How far is Yanchep from Joondalup?",
-   "About 25 kilometres, roughly twenty-seven minutes via Marmion Avenue or the Mitchell Freeway."),
-  ("My last set only lasted two weeks - what went wrong?",
-   "Usually one of three things: too much adhesive, extensions too heavy for the natural lash, or "
-   "poor isolation sticking lashes together so they shed in clumps. All three are application issues "
-   "rather than anything you did. Send a photo and you will get a straight answer about what happened."),
- ],
-},
-{
- "slug":"burns-beach","name":"Burns Beach","postcode":"6028","km":20.9,"mins":"23",
- "route":"north on Marmion Avenue from Burns Beach Road","anchor":"the Burns Beach foreshore",
- "hero":"photos/lash-3.jpg",
- "intro":"Burns Beach is about twenty-three minutes from the studio, north on Marmion Avenue from the "
-   "Burns Beach Road turnoff. It is a small coastal community with very little in the way of local "
-   "services, which makes the run north a fairly normal thing to do.",
- "angle":"Burns Beach is small enough that word of mouth does most of the work. Bookings from here "
-   "tend to arrive in clusters &mdash; one client, then two of her friends a fortnight later. That is "
-   "the way the studio prefers to grow, and it is why no money goes into advertising a discount.",
- "local":"The foreshore and the cafe at the end of Ocean Parade are the usual reference points. "
-   "Burns Beach Road out to Marmion Avenue is the only sensible way north.",
- "faqs":[
-  ("How far is Burns Beach from the studio?",
-   "About 21 kilometres, or twenty-three minutes via Burns Beach Road and Marmion Avenue."),
-  ("Do you offer a discount for referring a friend?",
-   "There is no formal referral scheme and no discount codes. Prices stay the same for everyone, which "
-   "is simpler and fairer than a system where the person who asks gets a better rate than the person who does not."),
-  ("Can two of us book together?",
-   "Not at the same time &mdash; the studio takes one client at a time and there is only one bed. "
-   "Back-to-back appointments work well though, and are a common request from Burns Beach and Iluka."),
- ],
-},
-{
- "slug":"iluka","name":"Iluka","postcode":"6028","km":21.9,"mins":"24",
- "route":"north on Marmion Avenue","anchor":"Iluka Plaza and the foreshore",
- "hero":"photos/brow-2.jpg",
- "intro":"Iluka is roughly twenty-four minutes down the coast from the studio, a straightforward run "
-   "on Marmion Avenue. It is one of the more established coastal pockets in the area and its clients "
-   "tend to arrive with a very clear brief.",
- "angle":"Iluka bookings skew heavily towards the natural end of the menu &mdash; classic sets, lash "
-   "tints, brows shaped without a heavy tint. The request that comes up most is some version of "
-   "\u201cI want it to look like I slept well, not like I had something done\u201d, which is a harder "
-   "brief than a dramatic set and a more satisfying one to get right.",
- "local":"Iluka Plaza and the foreshore park are the local landmarks; Marmion Avenue north is the "
-   "direct route.",
- "faqs":[
-  ("How far is the studio from Iluka?",
-   "About 22 kilometres, roughly twenty-four minutes north on Marmion Avenue."),
-  ("Which set looks the most natural?",
-   "A classic set, one extension per natural lash, at a length close to your own. It reads as your "
-   "lashes on a good day rather than as extensions. If even that feels like too much, a lash "
-   "tint, booked with a brow shape and tint as a package, changes nothing but the colour of what you "
-   "already have."),
-  ("Will people be able to tell?",
-   "Done properly, not really &mdash; the giveaway is almost always length or weight rather than the "
-   "extensions themselves. Mapping to your eye shape and staying within what your natural lashes can "
-   "carry is what keeps a set looking like yours."),
- ],
-},
-{
- "slug":"connolly","name":"Connolly","postcode":"6027","km":23.3,"mins":"25",
- "route":"north on Marmion Avenue via Shenton Avenue","anchor":"the Joondalup Resort golf course",
- "hero":"photos/brow-1.jpg",
- "intro":"Connolly is about twenty-five minutes from the studio, out via Shenton Avenue and north on "
-   "Marmion Avenue. It is a quiet, established suburb built around the golf course, and its client "
-   "list here is almost entirely long-term regulars.",
- "angle":"Connolly clients tend to have been coming for a while, and that changes the appointment. "
-   "When the same technician has watched your natural lashes through a year of refills, the "
-   "conversation stops being about what you want today and starts being about what your lashes can "
-   "carry this cycle. That continuity is the whole argument for a one-person studio.",
- "local":"The Joondalup Resort golf course sits at the centre of Connolly, and Shenton Avenue out to "
-   "Marmion Avenue is the usual route north.",
- "faqs":[
-  ("How far is Connolly from the Yanchep studio?",
-   "About 23 kilometres, or twenty-five minutes via Shenton Avenue and Marmion Avenue."),
-  ("Will I always have the same technician?",
-   "Yes. It is a one-person studio, so every set, refill and consultation is done by the same person. "
-   "Nothing gets handed over and nothing has to be re-explained."),
-  ("Do my lashes need a break from extensions?",
-   "Sometimes, and you will be told when. Healthy natural lashes can carry extensions indefinitely "
-   "with proper application and regular refills, but if there is visible thinning or stress the honest "
-   "advice is a few weeks off. A set applied over damaged lashes helps nobody."),
- ],
-},
-{
- "slug":"ocean-reef","name":"Ocean Reef","postcode":"6027","km":25.2,"mins":"27",
- "route":"north on Marmion Avenue","anchor":"the Ocean Reef boat harbour",
- "hero":"photos/lash-2.jpg",
- "intro":"Ocean Reef is about twenty-seven minutes from the studio, north along Marmion Avenue. It is "
-   "a boating suburb built around the harbour, and a good share of its clients spend serious time on "
-   "or in the water &mdash; which genuinely changes what should be recommended.",
- "angle":"Salt, wind and sun are the three things that shorten the life of a set, and Ocean Reef "
-   "clients get all three. That does not rule extensions out, but it does mean a lighter, "
-   "better-isolated set with a retention-focused adhesive will outperform a heavy one, and that a "
-   "two-week refill cycle beats a three-week one.",
- "local":"The boat harbour and marina development are the local anchors, with Marmion Avenue the "
-   "direct run north.",
- "faqs":[
-  ("How far is Ocean Reef from the studio?",
-   "About 25 kilometres, roughly twenty-seven minutes north on Marmion Avenue."),
-  ("Do extensions survive being on a boat every weekend?",
-   "They do, with a shorter refill cycle. Salt spray and wind loosen adhesive faster than ordinary "
-   "wear, so expect two-week refills rather than three. Rinse with fresh water after a day out and "
-   "brush them through once dry."),
-  ("Which set copes best with salt and wind?",
-   "A classic or hybrid set. Lighter extensions put less load on each bond than dense volume fans, so "
-   "they hold up better between refills when you are on the water every weekend."),
- ],
-},
-{
- "slug":"mullaloo","name":"Mullaloo","postcode":"6027","km":27.6,"mins":"30",
- "route":"north on Marmion Avenue","anchor":"Mullaloo Beach and the surf club",
- "hero":"photos/lash-1.jpg",
- "intro":"Mullaloo is about thirty minutes from the studio on Marmion Avenue. It is one of the most "
-   "swum-at beaches in the northern suburbs, and that shows up in what Mullaloo clients end up booking.",
- "angle":"Mullaloo clients are in the water more than most, and the advice reflects that. A lighter "
-   "classic or hybrid set on a two-week refill cycle copes with salt water far better than heavy "
-   "volume, and if your routine makes extensions a poor fit you will be told so plainly rather than "
-   "sold a set that will not last.",
- "local":"Mullaloo Beach, the surf club and Tom Simpson Park are the local landmarks; Marmion Avenue "
-   "runs the whole way north.",
- "faqs":[
-  ("How far is the studio from Mullaloo?",
-   "About 28 kilometres, or thirty minutes north on Marmion Avenue. It is towards the outer edge of "
-   "the regular catchment."),
-  ("Is it worth a thirty minute drive for lashes?",
-   "For the full set, usually yes &mdash; it is one long appointment. Refills are the real commitment: "
-   "every two to three weeks, about an hour each, so be honest with yourself about the drive before "
-   "you start."),
-  ("Can I swim with lash extensions?",
-   "Yes, once the adhesive has cured &mdash; keep them dry for the first 24 hours. After that, rinse "
-   "with fresh water after the ocean and brush them through once dry. Daily swimmers usually move to "
-   "a two-week refill cycle."),
- ],
-},
-{
- "slug":"tapping","name":"Tapping","postcode":"6065","km":23.8,"mins":"26",
- "route":"north on Wanneroo Road then west on Flynn Drive","anchor":"Tapping Primary",
- "hero":"photos/brow-3.jpg",
- "intro":"Tapping is about twenty-six minutes from the studio, north on Wanneroo Road and across on "
-   "Flynn Drive. It is a young family suburb, and a noticeable share of first-time lash clients come "
-   "from this pocket.",
- "angle":"A lot of Tapping bookings are somebody's first set, and first sets need a different "
-   "conversation: what a patch test is for, how much is too much, what it will look like growing out, "
-   "and what it costs to maintain honestly. Nobody should leave a first appointment surprised by the "
-   "refill schedule.",
- "local":"Tapping Primary and Wanneroo Road are the local anchors, with Flynn Drive the fastest link "
-   "west to the coast road.",
- "faqs":[
-  ("How far is Tapping from the Yanchep studio?",
-   "About 24 kilometres, roughly twenty-six minutes via Wanneroo Road and Flynn Drive."),
-  ("I have never had lashes before - where do I start?",
-   "With a patch test 48 hours ahead and a classic set. Classic is the most natural and the easiest to "
-   "live with, and you can always go heavier next time. Starting with mega volume is the most common "
-   "first-set regret."),
-  ("What does it actually cost to maintain?",
-   "A classic full set is $120, then refills every two to three weeks at $60 or $75. Budget roughly "
-   "$120 to $150 a month to keep a classic set going; refills for the other styles are priced in "
-   "proportion to the set."),
- ],
-},
-{
- "slug":"wanneroo","name":"Wanneroo","postcode":"6065","km":27.7,"mins":"30",
- "route":"north on Wanneroo Road then west on Flynn Drive",
- "anchor":"the Wanneroo town centre","hero":"photos/brow-2.jpg",
- "intro":"Wanneroo is about thirty minutes from the studio, north on Wanneroo Road then west on Flynn "
-   "Drive. It is the oldest settlement in this part of Perth and has a settled, generational community "
-   "&mdash; which is reflected in how bookings from there arrive.",
- "angle":"Almost every Wanneroo client came from another Wanneroo client. There is no advertising "
-   "budget aimed at the suburb and no introductory offer; the work travels by recommendation, which "
-   "means the standard has to hold up to being talked about. That is a better accountability mechanism "
-   "than any discount.",
- "local":"The Wanneroo town centre, showgrounds and botanic gardens are the local landmarks. Flynn "
-   "Drive is the quickest way across to Marmion Avenue and north.",
- "faqs":[
-  ("How far is Wanneroo from the studio?",
-   "About 28 kilometres, or thirty minutes via Wanneroo Road and Flynn Drive. It sits near the outer "
-   "edge of the usual catchment."),
-  ("Is it worth coming this far?",
-   "For a full set or a combination appointment, most Wanneroo clients say yes &mdash; and nearly all "
-   "of them came on somebody else's recommendation rather than an ad."),
-  ("Can I book lashes and brows together to make one trip?",
-   "Yes, and it is recommended at this distance. A brow shape and tint with a lash tint is "
-   "$60 together rather than $65 separately, and takes about 45 minutes in a single sitting."),
- ],
-},
 ]

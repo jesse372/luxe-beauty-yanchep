@@ -13,7 +13,7 @@ For "lash extensions near me" in the northern corridor, ranking works like this:
 |---|---|---|
 | **Google Business Profile + reviews** | Owns the map pack, which sits above every organic result | Profile is LIVE (138 views in Oct 2026). **Zero reviews** and the category shows "Beauty salon", not "Eyelash salon" — see section 0 |
 | Homepage + lash prices + eyebrows pages | The three pages that can rank for Yanchep searches | Done (2026-11-09 pass) |
-| Suburb landing pages | Wins organic for "lash extensions <suburb>" | Built (22 + hub), but Google has crawled almost none of them — see section 0 |
+| Suburb landing pages | Wins organic for "lash extensions <suburb>" | 10 pages + hub since 2026-12-29 (was 22). See section 0 |
 | Guides | Questions people ask before they pick a salon | 6 guides + hub |
 | Citations (NAP consistency) | Supporting trust signal | Not started |
 | Backlinks | Slow, compounding. The reason Google is not crawling the site | Not started |
@@ -24,7 +24,85 @@ If only one thing gets done this month, it is the profile and ten reviews.
 
 ---
 
-## 0. Where things stand (measured 2026-11-09)
+## 0. Where things stand
+
+### 2026-12-29 pass
+
+**Measured first (Search Console, 28 days to 26 Dec):**
+
+- **29 of 41 pages indexed** (6 on 9 Nov, 27 on 24 Dec). Not indexed: Two Rocks, Clarkson, Merriwa,
+  Quinns Rocks, Ridgewood, Banksia Grove, Carramar, Burns Beach, Joondalup, Tapping, the contact page
+  (all never crawled) and the Perth cost guide (crawled, not indexed). Google was crawling the suburb
+  pages in no sensible order: seven outer-ring pages were indexed while Two Rocks was not.
+- Homepage: 223 impressions, 10 clicks, average position 8.2. "eyebrows yanchep" position 7.1,
+  "yanchep beauty" 5.8, "yanchep beauty salon" 10, "lashes butler" 9.7 (7 impressions, no clicks).
+- Guides: swimming 213 impressions (position 26), classic vs hybrid vs volume 194 (position 56),
+  guides hub 128 (position 56). One click between them. The words people typed: "classic vs volume
+  lashes", "hybrid vs classic lashes", "classic and volume lash mix", "can you swim with eyelash
+  extensions", "chlorine and lash extensions", "volume vs mega volume lashes".
+- The seven indexed outer-ring suburb pages earned 8 impressions and no clicks between them.
+- Some Indonesian queries ("jasa eyelash extension") show at position 40 to 75. Ignore them.
+- Google listing (read only): primary category is now **Eyelash salon**, hours match Square,
+  **still zero reviews**.
+- ChatGPT and Claude named Luxe in 0 of 4 local questions each (report 2026-12-24). Two of those four
+  questions asked about lash lifts and brow lamination, which are not on the menu. Fixed (below).
+- The old lash lift and brow lamination pages are not a problem: all four are noindex pages that
+  forward to the services page and are not in the sitemap. The eyebrows page says plainly that
+  lamination, henna and microblading are not offered.
+
+**Changed:**
+
+1. **Suburb pages cut from 22 to 10 and rewritten.** Kept: Eglinton, Two Rocks, Alkimos, Jindalee,
+   Butler, Merriwa, Quinns Rocks, Ridgewood, Clarkson, Mindarie (all within about 20 minutes).
+   Folded into the hub: Banksia Grove, Carramar, Kinross, Currambine, Joondalup, Burns Beach, Iluka,
+   Connolly, Ocean Reef, Mullaloo, Tapping, Wanneroo. Each old address is now a noindex page that
+   forwards to `areas-we-serve.html` straight away (GitHub Pages cannot send a real redirect; this is
+   the same method as the old lash lift pages). This closes the "outer ring" decision below.
+2. **The old suburb copy made claims nobody had checked.** "A large share of the regular client list
+   lives there", "almost every Wanneroo client came from another Wanneroo client", "the closest lash
+   salon to Two Rocks", and one page said the gallery shows "real client sets rather than stock
+   imagery" (the photos are stock). All gone. The new pages say what can be checked: road distance
+   and drive time (open map routing, suburb centre to central Yanchep), the route, the train
+   stations, the opening hours, and who the studio suits. The distances on the old pages were
+   straight-line and the drive times were optimistic (Butler was "13 minutes", it is about 16).
+   `check.py` now fails the build if those wordings come back, or if a folded page is revived.
+3. Suburb titles and descriptions rewritten for clicks, e.g. "Lash Extensions Butler | Private
+   Studio 16 Min Away". The heading says "near Butler", not "in Butler".
+4. **Guides.** A "Short answer" box now sits at the top of the three guides people find, plus the
+   cost guide. Classic vs hybrid vs volume: new title, a head-to-head section using the exact
+   comparisons people search, four more questions. Swimming: new title (ocean, pool, chlorine), an
+   at-a-glance table, four more questions. How long they last: one more question.
+5. **Homepage.** New "At a glance" block in plain text: what, where, hours, prices, phone, nearest
+   suburbs. The footer phone and email are filled in by script, which AI crawlers do not run, so until
+   now the only readable phone number was in the hidden data. New question "Is Luxe Beauty Yanchep a
+   beauty salon?" for the "yanchep beauty salon" searches. Description now leads with "eyelash
+   extensions". The contact page shows the phone and email as plain text.
+6. `llms.txt`: nearest suburbs with road distances, what is not offered, a Two Rocks / Eglinton /
+   Alkimos answer, opening hours as a question.
+7. Parking wording: the contact page says "free street parking directly outside" and other pages
+   said "free off-street parking". The generated pages now just say "free parking".
+   **Ask Bec which is right** and fix the contact page if needed.
+8. Off the site: the AI visibility questions now ask about infills and eyebrows instead of lash
+   lifts and lamination (`~/JesseOS/workspace/ai-visibility/ai_visibility.py`). Four new weekly
+   Google posts added to the rotation, 14 in all (`~/JesseOS/workspace/gbp/luxe_post.py`).
+
+**Not changed on purpose:** the homepage title (it ranks), prices, services, photos, the listing.
+No new guides: Search Console shows no demand that the existing ones do not cover.
+
+**Measure next:**
+
+- **8 Jan 2027** (weekly report): the sitemap now has 29 pages. Expect "indexed" to drop from 29 to
+  about 22 as the folded pages leave, then climb. Two Rocks, Clarkson, Merriwa, Quinns Rocks,
+  Ridgewood and contact should be crawled by then. If Two Rocks is still not crawled, inspect it by
+  hand in Search Console and press Request indexing.
+- **26 Jan 2027** (four weeks): position of "classic vs volume lashes", "hybrid vs classic lashes"
+  and "can you swim with eyelash extensions" (were 58, 64, 68). Clicks on the Butler page (was 0 from
+  54 impressions). Homepage clicks (was 10 in 28 days).
+- **Do not edit these pages again before 26 Jan.** Every edit restarts the clock.
+- AI visibility report each week: 0 of 4 today. It will not move until there are reviews and
+  listings on other sites (section 5).
+
+### Measured 2026-11-09
 
 Numbers from Search Console (`GSC_SITE=sc-domain:luxebeautyyanchep.com python3 ~/JesseOS/workspace/gsc/gsc.py ...`):
 
@@ -67,7 +145,8 @@ Second pass, same day:
     Baseline 2026-11-09: 6 of 41 indexed.
 13. Fixed the homepage ticker (items after the third were invisible).
 
-**Decision still open: the outer-ring suburb pages.** Kinross, Currambine, Joondalup, Burns Beach,
+**Decided 2026-12-29 (see the top of this section): folded into the hub.** The original note:
+the outer-ring suburb pages. Kinross, Currambine, Joondalup, Burns Beach,
 Iluka, Connolly, Ocean Reef, Mullaloo, Tapping and Wanneroo are 23-30 minutes away with their own
 lash salons. They were left in place because Google has not judged them yet. If Search Console still
 shows them as "Discovered - currently not indexed" in mid-January 2027, fold them into the hub page
@@ -79,6 +158,9 @@ category, real client photos, and a handful of genuine links. See sections 3 and
 ---
 
 ## 2. What was built on-site, and why it is shaped this way
+
+> **Out of date since 2026-12-29:** there are now 10 suburb pages, not 22, and the copy rules are at
+> the top of `marketing/seo/suburbs.py`. The rest of this section is kept as history.
 
 **22 individual suburb pages** (`lash-extensions-<suburb>.html`) covering the genuine
 catchment out to ~30 minutes:
@@ -227,7 +309,28 @@ Yanchep WA 6035  (service-area business — do NOT publish the street address)
 https://luxebeautyyanchep.com
 ```
 
-Priority order:
+Status 2026-12-29: none of these could be done by Claude, because each one needs an account in
+Bec's name or a code sent to her phone. Ranked by what they are worth, with steps:
+
+1. **Google reviews** (still zero). Section 3. Nothing else on this list matters as much.
+2. **Bing Places**: bingplaces.com, sign in with a Microsoft account, choose "Import from Google
+   Business Profile", sign in to the Google account that owns the listing, confirm. Ten minutes.
+   Bing feeds ChatGPT search, Copilot and DuckDuckGo.
+3. **Apple Business Connect**: businessconnect.apple.com, sign in with an Apple ID, add "Luxe Beauty
+   Yanchep", choose "customers do not visit" / service area so the home address stays private,
+   verify by the phone call to 0411 487 177.
+4. **Instagram Name field** (see `YANCHEP-NUMBER-ONE.md` section 2): one minute in the app.
+5. **Facebook Page**: the site already links to facebook.com/luxebeautyyanchep. Check it exists,
+   has the same name, phone, hours and website, and the category "Eyelash service" or "Beauty salon".
+6. **Free directories**, same name, "Yanchep WA 6035" (no street address), phone and website on each:
+   Yellow Pages (yellowpages.com.au, "List your business"), True Local, Localsearch, Hotfrog, Yelp
+   Australia, Word of Mouth (womo.com.au). Each takes five minutes and sends a code to email or phone.
+   Decline every paid upgrade.
+7. **Square**: in the Square dashboard, make sure the online booking site shows the website address.
+8. Local: ask to be listed by the Yanchep Two Rocks community pages and any local business
+   directory Bec already deals with. Never pay for a listing.
+
+Original list:
 - [ ] **Bing Places** — can import directly from Google Business Profile
 - [ ] **Apple Business Connect** — Apple Maps; every iPhone "near me" search
 - [ ] Facebook Page (category: Beauty Salon)

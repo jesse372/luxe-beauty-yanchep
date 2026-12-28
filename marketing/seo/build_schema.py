@@ -85,8 +85,13 @@ HOME_FAQS = [
  ("What are your opening hours?",
   hours.sentence() + " Evening appointments run on Monday, Tuesday and Thursday."),
  ("Which areas do you serve?",
-  "Yanchep, Two Rocks, Eglinton, Alkimos, Jindalee and Butler make up most of the studio's clients, and "
-  "people travel from across Perth's northern corridor. Prices are the same wherever you come from."),
+  "The studio is in Yanchep. The closest suburbs are Two Rocks and Eglinton, about ten minutes away "
+  "by road, then Alkimos at about thirteen, and Jindalee and Butler at about sixteen. People also "
+  "travel from further down Perth's northern corridor. Prices are the same wherever you come from."),
+ ("Is Luxe Beauty Yanchep a beauty salon?",
+  "It is a small private beauty studio that does two things: lashes and brows. That means eyelash "
+  "extensions, lash infills, lash tinting, and brow shaping and tinting. It does not offer hair, nails, "
+  "facials, lash lifts or brow lamination."),
 ]
 
 def business_node():
@@ -152,6 +157,24 @@ def graph():
                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQS]},
     ]}
 
+def facts_html():
+    """The plain, crawlable 'who, what, where, when' block on the homepage. Same facts as the
+    structured data and llms.txt, as visible text (the footer phone/email are filled in by script,
+    which most AI crawlers do not run)."""
+    low = min(p for _, p in prices.FULL_SETS)
+    rows = [
+     ("What", "Eyelash extensions (classic, hybrid, volume and mega volume), lash infills, lash tinting, "
+              "and eyebrow shaping and tinting. <a href=\"services.html\">Services and prices</a>."),
+     ("Where", "A private home studio in Yanchep, WA 6035. The street address is sent with your booking confirmation."),
+     ("Open", hours.sentence()),
+     ("Prices", "Full sets from $%d, lash infills from $%d, brow shape $25. "
+                "<a href=\"lash-extensions-yanchep.html\">Lash extension prices</a>." % (low, prices.REFILLS["Classic"][0])),
+     ("Book", "<a href=\"book.html\">Book online</a>, or call <a href=\"tel:%s\">0411 487 177</a>. "
+              "<a href=\"contact.html\">Contact and booking details</a>." % PHONE),
+     ("Near", "Two Rocks, Eglinton, Alkimos, Jindalee and Butler. <a href=\"areas-we-serve.html\">Drive times from each suburb</a>."),
+    ]
+    return "".join("        <div><b>%s</b><span>%s</span></div>\n" % r for r in rows)
+
 def write_index():
     p = os.path.join(ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
@@ -165,6 +188,9 @@ def write_index():
     new, n = re.subn(r'(<!-- FAQ:START[^>]*-->\n).*?(<!-- FAQ:END -->)',
                      lambda m: m.group(1) + faq_html + m.group(2), new, count=1, flags=re.S)
     assert n == 1, "homepage FAQ markers not found"
+    new, n = re.subn(r'(<!-- FACTS:START[^>]*-->\n).*?(<!-- FACTS:END -->)',
+                     lambda m: m.group(1) + facts_html() + m.group(2), new, count=1, flags=re.S)
+    assert n == 1, "homepage FACTS markers not found"
     new = sync_footer(new)
     open(p, "w", encoding="utf-8").write(new)
     json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',
@@ -306,7 +332,8 @@ def write_llms():
     A("- Email: bec@luxebeautyyanchep.com")
     A("- Website: %s" % SITE)
     A("- Hours: " + hours.sentence())
-    A("- Booking: by appointment; patch test required 48 hours before a first appointment")
+    A("- Booking: by appointment; a free patch test is needed at least 24 hours (preferably 48) before a first appointment")
+    A("- Not offered: lash lifts, brow lamination, henna brows, microblading, hair, nails, facials")
     A("- Instagram: https://www.instagram.com/luxebeautyyanchep/")
     A("- Facebook: https://www.facebook.com/luxebeautyyanchep")
     A("- Google Maps: %s" % GOOGLE_MAPS)
@@ -319,8 +346,11 @@ def write_llms():
     A("")
     A("## Areas served")
     A("")
-    A("Yanchep and %d suburbs across Perth's northern corridor, including: %s."
-      % (len(AREAS) - 1, ", ".join(AREAS[1:26])))
+    A("The studio is in Yanchep. Nearest suburbs, by road from the middle of each suburb to central Yanchep:")
+    for s in TIER_A:
+        A("- %s (WA %s): about %s km, roughly %s minutes. %s/lash-extensions-%s.html"
+          % (s["name"], s["postcode"], s["km"], s["mins"], SITE, s["slug"]))
+    A("Also within reach, further south: %s." % ", ".join(b[0] for b in sorted(TIER_B, key=lambda b: b[2])[:14]))
     A("Full list with distances and drive times: %s/areas-we-serve.html" % SITE)
     A("")
     A("## Key pages")
@@ -346,7 +376,10 @@ def write_llms():
     A("- How long does a full set take? About two hours for classic, up to two and a half for volume or mega volume.")
     A("- Is a patch test needed? Yes, before a first appointment, at least 24 hours ahead and preferably 48.")
     A("- How much are brows? A brow shape is $25, or $40 with a tint, as an add-on to a lash set or refill. Lash tint and lash removal ($25 each) are add-ons too. Booked without lashes, a brow shape and tint with a lash tint is $60.")
+    A("- Is there a lash technician near Two Rocks, Eglinton or Alkimos? Luxe Beauty Yanchep is a private lash and brow studio in Yanchep, about ten minutes by road from Two Rocks and Eglinton and about thirteen from Alkimos. It takes one client at a time and publishes every price.")
+    A("- Does Luxe Beauty Yanchep do lash lifts or brow lamination? No. The menu is lash extensions, lash infills, lash tint, and brow shape and tint.")
     A("- Where is the studio? Yanchep, WA 6035. It is a private home studio; the exact address is sent on booking confirmation. Free parking.")
+    A("- When is it open? %s Evening appointments on Monday, Tuesday and Thursday." % hours.sentence())
     A("- Can I swim with lash extensions? Yes, after the first 24 hours. Rinse with fresh water afterwards and keep oil-based sunscreen away from the lash line.")
     A("- When should I get lash extensions before a wedding? A trial set six to eight weeks before, then a final refill three to five days before the day.")
     A("")
