@@ -86,6 +86,12 @@ If only one thing gets done this month, it is the profile and ten reviews.
    lifts and lamination (`~/JesseOS/workspace/ai-visibility/ai_visibility.py`). Four new weekly
    Google posts added to the rotation, 14 in all (`~/JesseOS/workspace/gbp/luxe_post.py`).
 
+9. **IndexNow was not reaching Bing.** Bing answered "403, unauthorized to access the site" to the
+   key made on 9 Nov, even though the key file was live and correct (Yandex accepted the same ping).
+   That fits "Bing has indexed nothing". A new key was issued and Bing accepted all 29 pages (HTTP
+   202) on 2026-12-29. `indexnow.py` now pings each engine separately and prints each answer. The
+   sure fix is still Bing Webmaster Tools (section 5, with Bing Places).
+
 **Not changed on purpose:** the homepage title (it ranks), prices, services, photos, the listing.
 No new guides: Search Console shows no demand that the existing ones do not cover.
 
@@ -313,7 +319,10 @@ Status 2026-12-29: none of these could be done by Claude, because each one needs
 Bec's name or a code sent to her phone. Ranked by what they are worth, with steps:
 
 1. **Google reviews** (still zero). Section 3. Nothing else on this list matters as much.
-2. **Bing Places**: bingplaces.com, sign in with a Microsoft account, choose "Import from Google
+2. **Bing Webmaster Tools**: bing.com/webmasters, sign in with a Microsoft account, choose "Import
+   from Google Search Console" and pick luxebeautyyanchep.com. Five minutes. It shows whether Bing
+   has indexed anything, which nobody can see today. Do it in the same sitting as:
+   **Bing Places**: bingplaces.com, sign in with a Microsoft account, choose "Import from Google
    Business Profile", sign in to the Google account that owns the listing, confirm. Ten minutes.
    Bing feeds ChatGPT search, Copilot and DuckDuckGo.
 3. **Apple Business Connect**: businessconnect.apple.com, sign in with an Apple ID, add "Luxe Beauty
