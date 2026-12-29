@@ -62,7 +62,7 @@ KNOWS_ABOUT = [
 HOME_FAQS = [
  ("Where is Luxe Beauty Yanchep?",
   "Luxe Beauty is a private home studio in Yanchep, WA 6035. Because it is a home studio the street "
-  "address is not published. It is sent to you with your booking confirmation, and there is free parking."),
+  "address is not published. It is sent to you with your booking confirmation, and there is free street parking outside."),
  ("How much are lash extensions in Yanchep?",
   "A classic full set is $120, hybrid $140, volume $160 and mega volume $180. Every price is published "
   "and is the price you pay on the day."),
@@ -378,7 +378,7 @@ def write_llms():
     A("- How much are brows? A brow shape is $25, or $40 with a tint, as an add-on to a lash set or refill. Lash tint and lash removal ($25 each) are add-ons too. Booked without lashes, a brow shape and tint with a lash tint is $60.")
     A("- Is there a lash technician near Two Rocks, Eglinton or Alkimos? Luxe Beauty Yanchep is a private lash and brow studio in Yanchep, about ten minutes by road from Two Rocks and Eglinton and about thirteen from Alkimos. It takes one client at a time and publishes every price.")
     A("- Does Luxe Beauty Yanchep do lash lifts or brow lamination? No. The menu is lash extensions, lash infills, lash tint, and brow shape and tint.")
-    A("- Where is the studio? Yanchep, WA 6035. It is a private home studio; the exact address is sent on booking confirmation. Free parking.")
+    A("- Where is the studio? Yanchep, WA 6035. It is a private home studio; the exact address is sent on booking confirmation. Free street parking outside.")
     A("- When is it open? %s Evening appointments on Monday, Tuesday and Thursday." % hours.sentence())
     A("- Can I swim with lash extensions? Yes, after the first 24 hours. Rinse with fresh water afterwards and keep oil-based sunscreen away from the lash line.")
     A("- When should I get lash extensions before a wedding? A trial set six to eight weeks before, then a final refill three to five days before the day.")
