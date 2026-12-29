@@ -368,3 +368,55 @@ If impressions across the whole site drop sharply after the suburb pages index,
 that is the scaled-content signal firing. The fix is to consolidate: cut the
 weakest suburb pages into the hub and keep only those earning impressions.
 Unlikely at 12 well-differentiated pages, but worth knowing the failure mode.
+
+---
+
+## Directory listings 2026-12-29
+
+Claude worked through every directory below from the Mac mini with Bec's business email, in two passes
+(the second after Jesse gave Bec's surname and said yes to signing in to her existing Microsoft account
+by emailed code). **Nothing is publicly live yet.** Three are created and waiting on one thing each.
+No street address was entered anywhere. The ABN is still unknown.
+
+Details used everywhere: Luxe Beauty Yanchep · Yanchep WA 6035 (no street) · 0411 487 177 ·
+https://luxebeautyyanchep.com · bec@luxebeautyyanchep.com · hours as on the contact page ·
+category eyelash service / beauty. Owner name Bec Dolby only in account fields.
+
+No existing Luxe or old Blush Beauty Parlour listing was found on Bing Maps, True Local, Hotfrog,
+StartLocal, Cylex, Brownbook, Word of Mouth, Yelp, Local Business Guide or yancheptworocks.com.au
+(Yellow Pages and Localsearch searches did not give a usable answer). Blush only shows as its old
+Facebook and Instagram pages.
+
+| Directory | Status | Listing URL | Login email | Keychain item |
+|---|---|---|---|---|
+| Yelp AU | pending review: listing created and claimed (email code), suburb only, hours, category Eyelash Extension & Eyelash Tinting, short description, no photos. Yelp says it will not appear until its moderators approve it. | https://www.yelp.com.au/biz/luxe-beauty-yanchep-yanchep (not live yet) · manage at biz.yelp.com.au | bec@luxebeautyyanchep.com | `luxe-dir-yelp` |
+| Word of Mouth | needs Bec: the ABN. Account + listing created, email verified, suburb only, description saved. Word of Mouth then took it offline until an ABN is entered ("Add my ABN" button in its email of 29 Dec, link good for 30 days, or in the dashboard). | https://www.wordofmouth.com.au/reviews/luxe-beauty-yanchep (404 until the ABN is in) | bec@luxebeautyyanchep.com | `luxe-dir-womo` |
+| Bing Places | needs Bec: verification. Signed in to Bec's existing Microsoft account by emailed code (passkey offer cancelled, nothing in the account changed). Import from Google needs her Google login, so a listing was added by hand: Eyelash service + Beauty & spa, phone, website. Bing's form insists on an address line, so "Yanchep" was typed there (shows as "Yanchep, Yanchep, WA 6035"). It is unpublished: the only verification Bing offered was a PIN by post. Easiest: Bec signs in at bing.com/forbusiness and uses "Import from your Google Business Profile" (instant verification), then deletes this hand-made draft. Hours and description not yet added. | not public · bing.com/forbusiness (bizid 7dd7c6b6-6da7-415b-9501-489aa99614ee) | bec@ (Microsoft account, sign-in by emailed code) | none |
+| Bing Webmaster Tools | needs Jesse: site added, not verified. Either put `<meta name="msvalidate.01" content="D07FA7CCA8BEF5427C46C60F11171738" />` in the homepage head, or a root file `BingSiteAuth.xml` containing `<?xml version="1.0"?><users><user>D07FA7CCA8BEF5427C46C60F11171738</user></users>`, then press Verify at bing.com/webmasters. (Or "Import from GSC" with the Google login.) Claude did not edit the site (pages frozen to 26 Jan). | - | same Microsoft account | none |
+| Localsearch | needs Bec: her street address. Account made (emailed code, no password), name, business name and industry Eyelash Extensions & Tinting entered. The address step requires street number + name even with "Hide Address" on (hidden = only "Yanchep" shows). Resume at forbusiness.localsearch.com.au/create-profile, turn Hide Address ON. | none | bec@luxebeautyyanchep.com | none (passwordless) |
+| Apple Business Connect | needs Bec: an Apple Account needs a code texted to her phone. Not attempted. Steps in section 5 item 3. | none | - | none |
+| Yellow Pages + True Local | needs the ABN: one shared form (my.yellow.com.au/online-signup) lists on both. Requires ABN, last name and a business address. Choose "Suburb only" or "Do not display". Tick only the terms box. | none | - | none |
+| Hotfrog AU | needs a human: sign-up answered "We could not check you are human" twice. hotfrog.com.au/register, then Add a business. | none | - | none |
+| Cylex AU | needs a human: "I'm not a robot" box. cylex-australia.com/register-company | none | - | none |
+| Brownbook | needs a human: listing form fills fine with no address, then the account step has an "I'm not a robot" box. brownbook.net/add-business | none | - | none |
+| StartLocal | skipped: the form refuses to submit without a street address. | none | - | none |
+| Fresha / Bookwell | skipped: booking platforms, Bec uses Square. | - | - | - |
+
+Local places:
+
+| Place | Status |
+|---|---|
+| yancheptworocks.com.au Business Directory (has a Beauty category, 10 local businesses) | Free basic listing, but the form on /business-listing/ is broken. Email info@yancheptworocks.com.au from Bec's address with name, category Beauty, phone. The $90/yr listing is the one with description + link: do not buy. |
+| Local Business Guide (localbusinessguide.com.au, has a Yanchep page) | Free listing has no website link. Needs a human: "I'm not a robot" box on the first step. |
+| Yanchep News Online local directory | skipped: paid ($120/yr). |
+| City of Wanneroo Community Directory | skipped: community groups and welfare services only, not businesses. |
+| Wanneroo Business Association directory | skipped: members only (paid membership). |
+| wanneroo.city "Smart Ad" | Not tried. First ad is free after making an account; low value. |
+
+What unlocks the most: **the ABN** (Word of Mouth goes live at once, Yellow Pages + True Local become
+possible) and **Bec's Google login for ten minutes** (Bing Places import + Bing Webmaster import, both
+instant). Check Yelp in a few days for approval.
+
+Passwords: `security find-generic-password -s luxe-dir-yelp -a bec@luxebeautyyanchep.com -w` (same for
+`luxe-dir-womo`). The Chrome profile used is kept at `/Volumes/Back Up/Mac mini offload/luxe-dir-chrome`
+(holds the Yelp, Word of Mouth, Localsearch and Microsoft sign-ins).
