@@ -260,7 +260,7 @@ PRICING_YANCHEP = """
       <p class="note">Prices include your consultation and patch test advice. Yanchep, WA.</p>
       <div class="row"><span class="name">Classic Full Set</span><span class="desc">One extension per natural lash for soft, everyday definition.</span><span class="price">$120</span></div>
       <div class="row"><span class="name">Hybrid Full Set</span><span class="desc">Classic and volume mixed &mdash; texture and fullness without the weight.</span><span class="price">$140</span></div>
-      <div class="row"><span class="name">Volume Full Set</span><span class="desc">Handmade fans for a fluffy, fuller, camera-ready look.</span><span class="price">$160</span></div>
+      <div class="row"><span class="name">Volume Full Set</span><span class="desc">Soft, fluffy fans for a fuller, camera-ready look.</span><span class="price">$160</span></div>
       <div class="row"><span class="name">Mega Volume Full Set</span><span class="desc">Maximum density and drama, still lightweight on the lash.</span><span class="price">$180</span></div>
 """ + prices.refill_rows() + """
       <div class="row"><span class="name">Lash Removal</span><span class="desc">Safe, gentle removal before a new set. Add-on to a full set or refill.</span><span class="price">$25</span></div>

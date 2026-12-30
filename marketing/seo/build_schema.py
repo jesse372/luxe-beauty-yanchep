@@ -32,7 +32,7 @@ BOOKING_URL = "https://book.squareup.com/appointments/7f8c8bo8u2qnx0/location/L3
 SERVICES = [
     ("Classic Lash Extensions", "120", "One extension per natural lash for defined, everyday length."),
     ("Hybrid Lash Extensions", "140", "Classic extensions and volume fans mixed for texture and fullness."),
-    ("Volume Lash Extensions", "160", "Lightweight handmade fans for density and softness."),
+    ("Volume Lash Extensions", "160", "Lightweight fans for density and softness."),
     ("Mega Volume Lash Extensions", "180", "Maximum density, still lightweight on the natural lash."),
 ] + [
     (n, str(p), "Refilling another technician's work, including tidy-up." if "Foreign" in n
